@@ -3,10 +3,11 @@
     <div class="lab-head">
       <h2 id="most-h" data-reveal>Currently building: Mostisko</h2>
       <p data-reveal>
-        RabbitIC (মস্তিষ্ক, “the brain”) is an extensible, locally hosted AI workspace that brings together
-        conversation, context engineering, document intelligence, automation and enterprise workflows. The goal is a
-        local AI ecosystem that helps developers, reads enterprise documents, works with structured data and supports
-        business operations. It is in active development; planned modules are drawn with broken lines.
+        RabbitIC (মস্তিষ্ক, “the brain”) is an extensible AI workspace that brings together conversation, context
+        engineering, document intelligence, automation and enterprise workflows. It helps developers, reads enterprise
+        documents, works with structured data and supports business operations. Local by default. MangoMind only for
+        roles that are given access. Anything that leaves Mostisko is reviewed by a person first. It is in active
+        development; planned modules are drawn with broken lines.
       </p>
     </div>
 
@@ -95,11 +96,11 @@ const pos = (id: string) => id === 'core' ? MOSTISKO_CORE : id === 'client' ? { 
 
 const route = [
   { id: 'client', text: 'A client sends an ordinary Ollama request.' },
-  { id: 'oddity', text: 'Oddity receives it in Ollama’s format and checks who is asking.' },
+  { id: 'oddity', text: 'Oddity checks who is asking and which models their role may use.' },
   { id: 'contextsource', text: 'ContextSource selects the few documents that matter to the question.' },
-  { id: 'core', text: 'A local model answers with that context, on company hardware.' },
+  { id: 'core', text: 'A local Ollama model answers by default; MangoMind answers only when the role allows it.' },
   { id: 'oddity', text: 'Oddity records the request for analytics and passes the answer back.' },
-  { id: 'client', text: 'The client receives an Ollama-shaped response. Nothing left the building.' },
+  { id: 'client', text: 'The client receives an Ollama-shaped response, whichever model wrote it.' },
 ]
 
 let raf = 0

@@ -4,7 +4,7 @@
 
 import { CONTACT, FACTS, CAPABILITIES, LOCATION, MOSTISKO_URL } from './portfolio'
 import { PROJECTS } from './projects'
-import { EMPLOYERS } from './experience'
+import { EMPLOYERS, companyLabel } from './experience'
 import { FLOATING_CONTACT } from './contact'
 import { BIO, EMPLOYER, FAQ, JOB_TITLE, NAME, ROLE_TITLE } from './profile'
 
@@ -77,13 +77,13 @@ const REPLIES: { test: RegExp; reply: () => Reply }[] = [
   {
     test: /\b(experience|job|jobs|career|company|employer|years)\b/,
     reply: () => ({
-      text: job ? `He works at ${job.company} as ${job.positions[0]?.title}. His full history is in the Experience section.` : 'His work history is in the Experience section.',
+      text: job ? `He works at ${companyLabel(job)} as ${job.positions[0]?.title}. His full history is in the Experience section.` : 'His work history is in the Experience section.',
       links: [{ label: 'Experience', to: '/experience' }, { label: 'Résumé', to: '/resume' }],
     }),
   },
   {
-    test: /\b(mostisko|llm|ollama|local)\b/,
-    reply: () => ({ text: 'Mostisko is his local-AI workspace built on Ollama and local LLMs.', links: [{ label: 'Open Mostisko', href: MOSTISKO_URL }] }),
+    test: /\b(mostisko|llm|ollama|local|mangomind)\b/,
+    reply: () => ({ text: 'Mostisko is his AI workspace: local models through Ollama by default, and MangoMind for roles that are given access.', links: [{ label: 'Open Mostisko', href: MOSTISKO_URL }] }),
   },
   {
     test: /\b(resume|résumé|cv)\b/,

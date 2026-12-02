@@ -1,7 +1,7 @@
 // /llms.txt and /llms-full.txt (llmstxt.org proposal), written at build time from the same data files the pages
 // render, so the AI-facing text can never drift from the site.
 import { CAPABILITIES, CONTACT, EXPERIMENTS, MOSTISKO_MODULES, MOSTISKO_STACK, MOSTISKO_URL } from '~/data/portfolio'
-import { EMPLOYERS, monthLabel } from '~/data/experience'
+import { EMPLOYERS, companyLabel, monthLabel } from '~/data/experience'
 import { EARLIER_PROJECTS, PROJECTS } from '~/data/projects'
 import { POSTS } from '~/data/writing'
 import { CERTIFICATIONS } from '~/data/certifications'
@@ -13,10 +13,10 @@ const pitch = (p: typeof PROJECTS[number]) => [p.kind, p.translation ?? p.pitch]
 const summary = () =>
   `${BIO} He has worked in software since ${CAREER_START_LABEL} across ${COMPANY_COUNT} companies, and is currently ${ROLE_TITLE} at ${EMPLOYER} (${CURRENT_FOCUS.replace(/\.$/, '')}). This site lists ${PROJECT_COUNT} projects, his Medium writing, and ${CERTIFICATIONS.length} Anthropic certificates.`
 
-const experience = () => EMPLOYERS.flatMap(e => e.positions.map(p => `- ${p.title}, ${e.company} (${span(p.start, p.end)})`))
+const experience = () => EMPLOYERS.flatMap(e => e.positions.map(p => `- ${p.title}, ${companyLabel(e)} (${span(p.start, p.end)})`))
 const projects = () => [
   ...PROJECTS.map(p => `- [${p.title}](${p.url}): ${pitch(p)}`),
-  `- [Mostisko](${MOSTISKO_URL}): Locally hosted AI workspace, in active development`,
+  `- [Mostisko](${MOSTISKO_URL}): AI workspace that runs local models by default, in active development`,
   ...EARLIER_PROJECTS.map(p => (p.url ? `- [${p.title}](${p.url}): ${p.description}` : `- ${p.title}: ${p.description}`)),
 ]
 const writing = () => POSTS.map(p => `- [${p.title}](${p.url}) (${p.date})`)
@@ -64,7 +64,7 @@ export function llmsFullTxt(site: string) {
 
   out.push('## Experience', '')
   for (const e of EMPLOYERS) {
-    out.push(`### ${e.company}`, '')
+    out.push(`### ${companyLabel(e)}`, '')
     for (const p of e.positions) {
       out.push(`- **${p.title}** (${span(p.start, p.end)})${p.focus ? `: ${p.focus}` : ''}`)
       if (p.skills?.length) out.push(`  - Skills: ${p.skills.join(', ')}`)
@@ -75,7 +75,7 @@ export function llmsFullTxt(site: string) {
   out.push('## Engineering capabilities', '')
   for (const c of CAPABILITIES) out.push(`### ${c.name}`, '', c.note, '', `Technologies: ${c.items.join(', ')}`, '')
 
-  out.push('## Currently building: Mostisko', '', `Mostisko (মস্তিষ্ক, “the brain”) is an extensible, locally hosted AI workspace. Live: ${MOSTISKO_URL}`, '', `Stack: ${MOSTISKO_STACK.join(', ')}`, '')
+  out.push('## Currently building: Mostisko', '', `Mostisko (মস্তিষ্ক, “the brain”) is an extensible AI workspace that runs local models by default. Live: ${MOSTISKO_URL}`, '', `Stack: ${MOSTISKO_STACK.join(', ')}`, '')
   for (const m of MOSTISKO_MODULES) out.push(`- **${m.name}** (${m.status}): ${m.summary}`)
   out.push('')
 

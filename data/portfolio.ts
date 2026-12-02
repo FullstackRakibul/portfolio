@@ -92,8 +92,8 @@ export const CAPABILITIES: CapabilityGroup[] = [
   {
     id: 'ai',
     name: 'AI & experimental',
-    note: 'Ollama, local models and context engineering: the ground Mostisko stands on.',
-    items: ['Ollama', 'Local LLM infrastructure', 'LLM context engineering', 'Agentic workflows', 'Document intelligence', 'AI-assisted development'],
+    note: 'Ollama for local models, OpenAI-compatible providers when a task needs more, and context engineering: the ground Mostisko stands on.',
+    items: ['Ollama', 'Local LLM infrastructure', 'OpenAI-compatible APIs', 'LLM context engineering', 'Hybrid search (BM25 + embeddings)', 'Agentic workflows', 'Document intelligence', 'AI-assisted development'],
   },
 ]
 
@@ -101,8 +101,8 @@ export const CAPABILITIES: CapabilityGroup[] = [
 export const CAPABILITY_PATHS: CapabilityPath[] = [
   {
     id: 'mostisko', label: 'Mostisko',
-    note: 'The local AI workspace: a Vue client over .NET services, SQL Server for state, Ollama for the models.',
-    items: ['Vue.js', '.NET 8', 'Microsoft SQL Server', 'Ollama', 'LLM context engineering', 'Agentic workflows'],
+    note: 'The AI workspace: a Vue client over .NET services, SQL Server for state, and models from Ollama or MangoMind, chosen per role.',
+    items: ['Vue.js', '.NET 8', 'Microsoft SQL Server', 'Ollama', 'OpenAI-compatible APIs', 'LLM context engineering', 'Agentic workflows'],
   },
   {
     id: 'enterprise', label: 'Enterprise systems',
@@ -120,32 +120,40 @@ export const CAPABILITY_PATHS: CapabilityPath[] = [
 export const MOSTISKO_MODULES: LabModule[] = [
   {
     id: 'oddity', name: 'Oddity', status: 'building', x: 300, y: 104, links: ['contextsource', 'workspace', 'core'],
-    summary: 'An API gateway built around Ollama-compatible requests and responses, adding contextual processing, request tracking, analytics and per-user configuration.',
+    summary: 'The gateway every request passes through. It speaks Ollama’s request format, checks who is asking and which models their role may use, sends the request to Ollama or MangoMind, and records it for analytics.',
   },
   {
-    id: 'contextsource', name: 'ContextSource', status: 'building', x: 132, y: 220, links: ['core'],
-    summary: 'Context management that hands local models structured, relevant context instead of raw documents.',
+    id: 'contextsource', name: 'ContextSource', status: 'building', x: 130, y: 214, links: ['core'],
+    summary: 'Context management that hands models structured, relevant context instead of raw documents, found with hybrid search: keywords (BM25) plus embeddings.',
   },
   {
-    id: 'workspace', name: 'Agentic Workspace', status: 'building', x: 468, y: 220, links: ['core', 'contextsource'],
-    summary: 'A workspace for intelligent task execution, document processing, data extraction and contextual AI workflows.',
+    id: 'workspace', name: 'Agentic Workspace', status: 'building', x: 470, y: 214, links: ['core', 'contextsource'],
+    summary: 'A workspace for intelligent task execution, document processing, data extraction and contextual AI workflows. This includes purchase-order extraction that checks the arithmetic and waits for a person before anything reaches the ERP.',
   },
   {
-    id: 'hr', name: 'মানব সম্পদ', latin: 'Human Resources', status: 'planned', x: 92, y: 360, links: ['contextsource'],
-    summary: 'An AI-assisted HR knowledge system for company policies, employee benefits, settlement rules and HR documentation.',
+    id: 'hr', name: 'মানব সম্পদ', latin: 'Human Resources', status: 'building', x: 110, y: 370, links: ['contextsource'],
+    summary: 'An HR assistant that answers in Bangla or English from the company’s HR library (policies, benefits, settlement rules and procedures) and shows the source behind each answer.',
   },
   {
-    id: 'matrix', name: 'Matrix', status: 'planned', x: 300, y: 384, links: ['workspace'],
+    id: 'jiji', name: 'Jiji', status: 'building', x: 300, y: 380, links: ['core', 'workspace'],
+    summary: 'A short-video pipeline: ideas, scripts, rendering with FFmpeg inside Mostisko, and scheduling. Nothing is uploaded until a person approves it.',
+  },
+  {
+    id: 'bebshamitra', name: 'BebshaMitra', status: 'planned', x: 110, y: 104, links: ['oddity'],
+    summary: 'A quotation maker for small businesses: set up the business once with its logo and details, fill a template, download a PDF. The first template is for lift servicing.',
+  },
+  {
+    id: 'matrix', name: 'Matrix', status: 'planned', x: 490, y: 370, links: ['workspace'],
     summary: 'An experimental analytics engine that turns complex Excel and CSV reports into structured insight, dashboards and conversational analytics.',
   },
   {
-    id: 'truth', name: 'সত্য মন্ত্রণালয়', latin: 'Ministry of Truth', status: 'planned', x: 508, y: 360, links: ['oddity'],
+    id: 'truth', name: 'সত্য মন্ত্রণালয়', latin: 'Ministry of Truth', status: 'planned', x: 490, y: 104, links: ['oddity'],
     summary: 'A public technology intelligence platform gathering programming news, cybersecurity updates and service status.',
   },
 ]
 
-export const MOSTISKO_CORE = { x: 300, y: 236, label: 'Ollama · local LLMs' }
-export const MOSTISKO_STACK = ['.NET 8', 'Vue.js', 'SQL Server', 'Ollama', 'Local LLMs', 'RBAC', 'Context engineering', 'Agentic workflows']
+export const MOSTISKO_CORE = { x: 300, y: 250, label: 'Models · Ollama + MangoMind' }
+export const MOSTISKO_STACK = ['.NET 8', 'Vue.js', 'SQL Server', 'Ollama', 'MangoMind', 'RBAC', 'Hybrid search', 'FFmpeg', 'Context engineering']
 export const MOSTISKO_URL = 'https://mostisko.vercel.app'
 export const MOSTISKO_REPO = 'https://github.com/FullstackRakibul/rabbitiChat'
 

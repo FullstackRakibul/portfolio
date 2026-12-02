@@ -17,6 +17,11 @@
           <article class="co lab-card">
             <header>
               <h3>{{ e.company }}</h3>
+              <p v-if="e.nowKnownAs" class="meta">
+                Now
+                <a v-if="e.nowKnownAs.href" class="lab-link" :href="e.nowKnownAs.href" target="_blank" rel="noopener">{{ e.nowKnownAs.name }}<span class="sr-only"> (opens in a new tab)</span></a>
+                <template v-else>{{ e.nowKnownAs.name }}</template>
+              </p>
               <p class="meta">{{ [e.type, e.location, e.tenure].filter(Boolean).join(' · ') }}</p>
               <p v-if="e.motto" class="motto">“{{ e.motto }}”</p>
             </header>

@@ -65,7 +65,7 @@ function projectsNode(site: string): Node {
   const person = { '@id': siteIds(site).person }
   const items = [
     ...PROJECTS.map(p => ({ name: p.title, url: p.url, description: [p.kind, p.translation ?? p.pitch].filter(Boolean).join(': ') })),
-    { name: 'Mostisko', url: MOSTISKO_URL, description: 'Locally hosted AI workspace, in active development.' },
+    { name: 'Mostisko', url: MOSTISKO_URL, description: 'AI workspace that runs local models by default, in active development.' },
     ...EARLIER_PROJECTS.map(p => ({ name: p.title, url: p.url, description: p.description })),
   ]
   return {

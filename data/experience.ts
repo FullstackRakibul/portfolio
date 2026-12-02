@@ -25,6 +25,8 @@ export interface Employer {
   motto?: string
   /** A sentence about the work, when there is one. */
   note?: string
+  /** The company's current name, when it has been renamed. */
+  nowKnownAs?: { name: string; href?: string }
   positions: Position[]
 }
 
@@ -90,10 +92,14 @@ export const EMPLOYERS: Employer[] = [
     company: 'Buyme BD',
     type: 'Part-time',
     location: 'Dhaka',
-    note: 'Full e-commerce site with complete WooCommerce functionality.',
+    nowKnownAs: { name: 'ZamanMart', href: 'https://zamanmart.com' },
+    note: 'Built the original Buyme BD store: a complete WooCommerce shop. The business now trades as ZamanMart, an online store for clothing, watches and household gadgets across Bangladesh.',
     positions: [{ title: 'Web Developer', start: '2020-03', end: '2020-06' }],
   },
 ]
+
+/** The company as text outside the timeline: 'Buyme BD (now ZamanMart)' for a renamed company. */
+export const companyLabel = (e: Employer) => (e.nowKnownAs ? `${e.company} (now ${e.nowKnownAs.name})` : e.company)
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 

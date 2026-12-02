@@ -48,7 +48,7 @@ export interface FaqItem { q: string; a: string }
 export const FAQ: FaqItem[] = [
   {
     q: `Who is ${NAME}?`,
-    a: `${BIO} He has worked in software since ${CAREER_START_LABEL}, across ${COMPANY_COUNT} companies, moving from WordPress and Laravel sites to enterprise systems. He also builds developer tools and Mostisko, a locally hosted AI workspace.`,
+    a: `${BIO} He has worked in software since ${CAREER_START_LABEL}, across ${COMPANY_COUNT} companies, moving from WordPress and Laravel sites to enterprise systems. He also builds developer tools and Mostisko, an AI workspace that runs local models by default.`,
   },
   {
     q: `What does he work on at ${EMPLOYER}?`,
@@ -56,7 +56,7 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: 'What is his tech stack?',
-    a: 'On the backend he uses C#, .NET 8, ASP.NET Core and ASP.NET MVC, with Laravel and Node.js where a project already lives. Data sits in SQL Server. Interfaces are built in Vue.js, React and Angular. For AI work he runs local LLMs through Ollama and holds Anthropic certificates in the Model Context Protocol and the Claude API.',
+    a: 'On the backend he uses C#, .NET 8, ASP.NET Core and ASP.NET MVC, plus Laravel and Node.js. Data sits in SQL Server. Interfaces are built in Vue.js, React and Angular. For AI work he runs local LLMs through Ollama, uses OpenAI-compatible providers such as MangoMind, and holds Anthropic certificates in the Model Context Protocol and the Claude API.',
   },
   {
     q: 'What is PIPILIKA?',
@@ -64,7 +64,7 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: 'What is Mostisko?',
-    a: 'Mostisko (মস্তিষ্ক, “the brain”), also called RabbitIC on the site, is an extensible, locally hosted AI workspace he is building. It brings together conversation, context engineering, document intelligence, automation and enterprise workflows, running on Ollama and local LLMs. It is in active development, with some modules still planned.',
+    a: 'Mostisko (মস্তিষ্ক, “the brain”), also called RabbitIC on the site, is an extensible AI workspace he is building. It brings together conversation, context engineering, document intelligence, automation and enterprise workflows. Models run locally through Ollama by default, and roles can be given access to MangoMind, an OpenAI-compatible provider. It is in active development, with some modules still planned.',
   },
   {
     q: 'Is he open to freelance or collaboration?',

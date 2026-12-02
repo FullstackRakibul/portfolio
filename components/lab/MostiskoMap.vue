@@ -49,7 +49,7 @@ const width = (s: string) => Math.max(64, s.length * 7.6 + 28)
 
 const nodes = computed<MapNode[]>(() => [
   { id: 'client', name: 'Client', x: 300, y: 26, w: 84 },
-  { id: 'core', name: 'Ollama', sub: 'local LLMs', x: MOSTISKO_CORE.x, y: MOSTISKO_CORE.y, w: 108 },
+  { id: 'core', name: 'Models', sub: 'Ollama · MangoMind', x: MOSTISKO_CORE.x, y: MOSTISKO_CORE.y, w: 160 },
   ...props.modules
     .filter(m => props.showPlanned || m.status !== 'planned')
     .map(m => ({ id: m.id, name: m.name, sub: m.latin, x: m.x, y: m.y, status: m.status, w: width(m.latin ?? m.name) + (m.latin ? 8 : 0) })),
@@ -71,7 +71,7 @@ useSvgMotion(svg)
 const liveEdges = computed(() => edges.value.filter(e => !e.planned))
 
 const label = computed(() =>
-  'System map of Mostisko: ' + props.modules.map(m => `${m.latin ?? m.name} (${m.status})`).join(', ') + ', around a local Ollama model.')
+  'System map of Mostisko: ' + props.modules.map(m => `${m.latin ?? m.name} (${m.status})`).join(', ') + ', around a model layer: Ollama for local models and MangoMind for permitted roles.')
 </script>
 
 <style scoped>
