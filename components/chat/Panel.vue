@@ -8,10 +8,10 @@
       </div>
       <div class="tools">
         <button type="button" class="ghost" aria-label="New conversation" title="New conversation" :disabled="!messages.length" @click="newChat">
-          <RotateCcw :size="18" aria-hidden="true" />
+          <LucideRotateCcw :size="18" aria-hidden="true" />
         </button>
         <button type="button" class="ghost" aria-label="Close chat" title="Close" @click="emit('close', true)">
-          <X :size="18" aria-hidden="true" />
+          <LucideX :size="18" aria-hidden="true" />
         </button>
       </div>
     </header>
@@ -44,14 +44,13 @@
         placeholder="Ask Calcifer about Rakibul’s work…" autocomplete="off" enterkeyhint="send" maxlength="500"
       >
       <button type="submit" class="send" aria-label="Send" :disabled="!draft.trim() || streaming">
-        <ArrowUp :size="20" aria-hidden="true" />
+        <LucideArrowUp :size="20" aria-hidden="true" />
       </button>
     </form>
   </section>
 </template>
 
 <script setup lang="ts">
-import { ArrowUp, RotateCcw, X } from 'lucide-vue-next'
 import { CALCIFER } from '~/data/calcifer'
 
 const emit = defineEmits<{ close: [returnFocus: boolean] }>()

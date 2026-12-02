@@ -2,7 +2,7 @@
   <details class="cs lab-card-foot" :open="open" @toggle="open = ($event.target as HTMLDetailsElement).open">
     <summary>
       <span class="lab-mono">{{ open ? 'Hide the case study' : 'Read the case study' }}</span>
-      <ChevronDown class="chev" :size="18" aria-hidden="true" />
+      <LucideChevronDown class="chev" :size="18" aria-hidden="true" />
     </summary>
 
     <div class="grid">
@@ -48,7 +48,6 @@
 </template>
 
 <script setup lang="ts">
-import { ChevronDown } from 'lucide-vue-next'
 import type { CaseStudy } from '~/data/projects'
 
 defineProps<{ study: CaseStudy }>()

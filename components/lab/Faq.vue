@@ -10,7 +10,7 @@
 
     <div class="list" data-reveal>
       <details v-for="(f, i) in FAQ" :key="f.q" class="item" :open="i === 0">
-        <summary><h3>{{ f.q }}</h3><Plus class="icon" :size="20" aria-hidden="true" /></summary>
+        <summary><h3>{{ f.q }}</h3><LucidePlus class="icon" :size="20" aria-hidden="true" /></summary>
         <p>{{ f.a }}</p>
       </details>
     </div>
@@ -18,7 +18,6 @@
 </template>
 
 <script setup lang="ts">
-import { Plus } from 'lucide-vue-next'
 import { FAQ } from '~/data/profile'
 
 // The same questions and answers are in the FAQPage markup (composables/useSiteSchema.ts) and /llms-full.txt.

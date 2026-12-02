@@ -11,7 +11,7 @@
     <div ref="board" class="board" data-reveal>
       <div class="bar">
         <div class="search">
-          <Search :size="17" aria-hidden="true" />
+          <LucideSearch :size="17" aria-hidden="true" />
           <label for="tool-q" class="sr-only">Find a tool</label>
           <input id="tool-q" v-model="q" type="search" placeholder="Find a tool, e.g. Docker" autocomplete="off">
         </div>
@@ -59,7 +59,6 @@
 </template>
 
 <script setup lang="ts">
-import { Search } from 'lucide-vue-next'
 import { CAPABILITIES, CAPABILITY_PATHS } from '~/data/portfolio'
 
 const q = ref('')

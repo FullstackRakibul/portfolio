@@ -10,6 +10,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@lucide/vue": "^1.86.0",
     "@nuxtjs/robots": "^6.2.4",
     "@nuxtjs/sitemap": "^8.6.2",
     "@nuxtjs/tailwindcss": "^6.14.0",
@@ -17,27 +18,27 @@
     "@tailwindcss/vite": "^4.1.11",
     "@vueuse/components": "^13.5.0",
     "@vueuse/core": "^13.5.0",
-    "lucide-vue-next": "^0.460.0",
     "nuxt": "^3.17.7",
     "nuxt-og-image": "^6.10.4",
     "nuxt-schema-org": "^6.4.3",
     "pdfjs-dist": "^6.5.438",
     "satori": "^0.63.2",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.1.11",
     "vue": "^3.5.17",
     "vue-router": "^4.5.1"
   },
   "devDependencies": {
+    "@nuxt/schema": "^3.21.11",
     "@tailwindcss/postcss": "^4.1.11",
-    "@types/node": "^18.19.9",
+    "@types/node": "^22.20.7",
     "playwright": "^1.60.0",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^5.3.3"
   },
   "allowScripts": {
-    "esbuild@0.25.5": true,
-    "esbuild@0.25.6": true,
     "@parcel/watcher@2.5.1": true,
-    "@tailwindcss/oxide@4.1.11": true
+    "@tailwindcss/oxide@4.1.11": true,
+    "esbuild": true
   }
 }

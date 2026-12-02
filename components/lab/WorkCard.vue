@@ -31,7 +31,7 @@
       <template v-if="project.featured">
         <UiButton v-magnetic="3" block class="open lab-above" :href="project.url" target="_blank" rel="noopener" data-cursor-label="View project">
           Open {{ project.title }}<span class="sr-only"> (opens in a new tab)</span>
-          <template #icon><ArrowUpRight aria-hidden="true" /></template>
+          <template #icon><LucideArrowUpRight aria-hidden="true" /></template>
         </UiButton>
         <p class="tagline">This page takes its colours, type and cards from it.</p>
       </template>
@@ -50,7 +50,6 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowUpRight } from 'lucide-vue-next'
 import { STATUS_LABEL, type Project } from '~/data/projects'
 
 const props = defineProps<{ project: Project; wide?: boolean }>()

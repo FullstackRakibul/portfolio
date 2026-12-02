@@ -1,7 +1,7 @@
 <template>
   <div class="tb" :class="{ compact }">
     <div v-if="!compact" class="search">
-      <Search :size="18" aria-hidden="true" />
+      <LucideSearch :size="18" aria-hidden="true" />
       <input v-model="query" type="search" placeholder="Title, author or category" aria-label="Search the library"
         autocomplete="off" enterkeyhint="search">
     </div>
@@ -13,18 +13,18 @@
       <div class="end">
         <label class="sort">
           <span class="sr-only">Sort by</span>
-          <ArrowDownUp :size="16" aria-hidden="true" />
+          <LucideArrowDownUp :size="16" aria-hidden="true" />
           <select v-model="sort" aria-label="Sort by">
             <option v-for="s in SORTS" :key="s.id" :value="s.id">{{ s.label }}</option>
           </select>
-          <ChevronDown class="chev" :size="14" aria-hidden="true" />
+          <LucideChevronDown class="chev" :size="14" aria-hidden="true" />
         </label>
         <div class="views" role="group" aria-label="View">
           <UiButton variant="ghost" size="icon" :aria-pressed="view === 'grid'" aria-label="Grid view" @click="setView('grid')">
-            <LayoutGrid :size="18" aria-hidden="true" />
+            <LucideLayoutGrid :size="18" aria-hidden="true" />
           </UiButton>
           <UiButton variant="ghost" size="icon" :aria-pressed="view === 'list'" aria-label="List view" @click="setView('list')">
-            <ListIcon :size="18" aria-hidden="true" />
+            <LucideList :size="18" aria-hidden="true" />
           </UiButton>
         </div>
       </div>
@@ -33,7 +33,6 @@
 </template>
 
 <script setup lang="ts">
-import { Search, ArrowDownUp, ChevronDown, LayoutGrid, List as ListIcon } from 'lucide-vue-next'
 import { FILTERS, SORTS, type Filter, type Sort } from '~/composables/useLibrary'
 
 // The library's tools: search, what to show, sort and grid or list. The bar stays under the site header

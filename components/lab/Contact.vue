@@ -19,7 +19,7 @@
             aria-describedby="contact-next" autocomplete="off" @input="typed"
           >
           <UiButton ref="sender" v-magnetic="3" type="submit" size="icon" class="send" aria-label="Write the email">
-            <ArrowRight :size="18" aria-hidden="true" />
+            <LucideArrowRight :size="18" aria-hidden="true" />
           </UiButton>
         </form>
         <p id="contact-next" class="next" data-reveal>Opens your email app with this as the first line, addressed to me.</p>
@@ -38,7 +38,6 @@
 
 <script setup lang="ts">
 import type { ComponentPublicInstance } from 'vue'
-import { ArrowRight } from 'lucide-vue-next'
 import { CONTACT } from '~/data/portfolio'
 
 const channels = [

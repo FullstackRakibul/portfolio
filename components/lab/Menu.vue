@@ -10,7 +10,7 @@
     <div class="top lab-wrap">
       <NuxtLink to="/" class="brand" @click="close()">Rakibul H. Rabbi</NuxtLink>
       <UiButton ref="closer" variant="ghost" size="icon-lg" class="x" aria-label="Close menu" @click="close()">
-        <X :size="20" aria-hidden="true" />
+        <LucideX :size="20" aria-hidden="true" />
       </UiButton>
     </div>
 
@@ -43,7 +43,6 @@
 
 <script setup lang="ts">
 import type { ComponentPublicInstance } from 'vue'
-import { X } from 'lucide-vue-next'
 import { CONTACT } from '~/data/portfolio'
 
 defineProps<{ active: string; sections: { id: string; label: string }[] }>()

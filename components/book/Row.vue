@@ -8,10 +8,10 @@
       <div class="tools">
         <template v-if="scrollable">
           <UiButton variant="ghost" size="icon" class="arrow" :aria-label="`Scroll ${title} back`" :disabled="atStart" @click="nudge(-1)">
-            <ChevronLeft :size="18" aria-hidden="true" />
+            <LucideChevronLeft :size="18" aria-hidden="true" />
           </UiButton>
           <UiButton variant="ghost" size="icon" class="arrow" :aria-label="`Scroll ${title} on`" :disabled="atEnd" @click="nudge(1)">
-            <ChevronRight :size="18" aria-hidden="true" />
+            <LucideChevronRight :size="18" aria-hidden="true" />
           </UiButton>
         </template>
         <UiButton v-if="to" variant="link" size="sm" :to="to" :aria-label="`See all ${title}`">See all</UiButton>
@@ -25,7 +25,6 @@
 </template>
 
 <script setup lang="ts">
-import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import type { Book } from '~/data/books'
 
 // One shelf, as in a book app: a heading, an optional line and "See all", and the books in a row

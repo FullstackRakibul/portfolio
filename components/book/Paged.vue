@@ -7,16 +7,15 @@
         :query="query" @drawn="onDrawn" />
     </div>
     <button type="button" class="turn prev" aria-label="Previous page" :disabled="shown[0] <= 1" @click.stop="emit('turn', -1)">
-      <ChevronLeft :size="22" aria-hidden="true" />
+      <LucideChevronLeft :size="22" aria-hidden="true" />
     </button>
     <button type="button" class="turn next" aria-label="Next page" :disabled="last >= total" @click.stop="emit('turn', 1)">
-      <ChevronRight :size="22" aria-hidden="true" />
+      <LucideChevronRight :size="22" aria-hidden="true" />
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
 
 // Paged reading: one page, or two side by side on a wide screen. Tap the sides or swipe to turn; tap the
 // middle to show or hide the controls; swipe down to close. Zoomed past the screen, the page pans instead.

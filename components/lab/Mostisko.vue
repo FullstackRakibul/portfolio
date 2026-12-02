@@ -44,7 +44,7 @@
         </label>
         <div class="row action">
           <UiButton block :loading="tracing" @click="trace">
-            <template #leading><Activity aria-hidden="true" /></template>
+            <template #leading><LucideActivity aria-hidden="true" /></template>
             {{ tracing ? 'Tracing…' : 'Trace a request' }}
           </UiButton>
         </div>
@@ -69,7 +69,7 @@
         <p class="out">
           <UiButton v-magnetic="4" :href="MOSTISKO_URL" target="_blank" rel="noopener" data-cursor-label="Open ↗">
             Open Mostisko
-            <template #icon><ArrowUpRight aria-hidden="true" /></template>
+            <template #icon><LucideArrowUpRight aria-hidden="true" /></template>
           </UiButton>
           <a class="lab-link" :href="MOSTISKO_REPO" target="_blank" rel="noopener" data-cursor-label="Open ↗">Source on GitHub</a>
         </p>
@@ -79,7 +79,6 @@
 </template>
 
 <script setup lang="ts">
-import { Activity, ArrowUpRight } from 'lucide-vue-next'
 import { MOSTISKO_CORE, MOSTISKO_MODULES, MOSTISKO_REPO, MOSTISKO_STACK, MOSTISKO_URL } from '~/data/portfolio'
 
 const selected = ref('oddity')

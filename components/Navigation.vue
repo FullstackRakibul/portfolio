@@ -48,12 +48,12 @@
           @click="toggle"
         >
           <Transition name="spin" mode="out-in">
-            <Sun v-if="theme === 'dark'" key="sun" :size="18" aria-hidden="true" />
-            <Moon v-else key="moon" :size="18" aria-hidden="true" />
+            <LucideSun v-if="theme === 'dark'" key="sun" :size="18" aria-hidden="true" />
+            <LucideMoon v-else key="moon" :size="18" aria-hidden="true" />
           </Transition>
         </UiButton>
         <UiButton variant="ghost" size="icon" class="palette-key" aria-label="Open command palette (Ctrl+K)" aria-keyshortcuts="Control+K Meta+K" @click="palette = true">
-          <Command :size="17" aria-hidden="true" />
+          <LucideCommand :size="17" aria-hidden="true" />
         </UiButton>
         <UiButton v-magnetic="4" size="sm" class="talk" to="/contact" @click="go($event, 'contact')">
           Let’s talk
@@ -71,7 +71,6 @@
 
 <script setup lang="ts">
 import type { ComponentPublicInstance } from 'vue'
-import { Sun, Moon, Command } from 'lucide-vue-next'
 import { LOCATION, SECTIONS } from '~/data/portfolio'
 
 const props = withDefaults(defineProps<{ variant?: 'home' | 'page' }>(), { variant: 'page' })

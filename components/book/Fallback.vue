@@ -5,11 +5,11 @@
       <p class="x">The library that hosts it doesn’t let this page read it directly, so the reader’s own tools aren’t available for it yet.</p>
       <div class="acts">
         <UiButton :href="src" target="_blank" rel="noopener">
-          <template #leading><ExternalLink aria-hidden="true" /></template>
+          <template #leading><LucideExternalLink aria-hidden="true" /></template>
           Open in new tab
         </UiButton>
         <UiButton variant="outline" :href="src" download>
-          <template #leading><Download aria-hidden="true" /></template>
+          <template #leading><LucideDownload aria-hidden="true" /></template>
           Download PDF
         </UiButton>
       </div>
@@ -19,7 +19,6 @@
 </template>
 
 <script setup lang="ts">
-import { Download, ExternalLink } from 'lucide-vue-next'
 
 // When a PDF can't be read here (the host refuses other sites, or the network fails): the browser's own
 // PDF viewer in a frame where it has one, and always a plain way to open or save the file. Never a dead end.

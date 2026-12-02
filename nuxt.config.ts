@@ -69,7 +69,7 @@ export default defineNuxtConfig({
     },
     hooks: {
       // The fallback shells (the 404 page, the SPA 200 page) must never be indexed, even before their script runs.
-      "prerender:generate"(route) {
+      "prerender:generate"(route: { route: string; contents: string; }) {
         if ((route.route === "/404.html" || route.route === "/200.html") && route.contents) {
           route.contents = route.contents
             .replace(/<meta name="robots"[^>]*>/, "")

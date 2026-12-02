@@ -2,13 +2,13 @@
   <button type="button" class="want" :aria-pressed="on"
     :aria-label="on ? `Remove ${book.title} from Want to Read` : `Add ${book.title} to Want to Read`"
     :title="on ? 'In Want to Read' : 'Want to Read'" @click.stop.prevent="toggleWant(book.slug)">
-    <component :is="on ? BookmarkCheck : BookmarkPlus" :size="18" aria-hidden="true" />
+    <LucideBookmarkCheck v-if="on" :size="18" aria-hidden="true" />
+    <LucideBookmarkPlus v-else :size="18" aria-hidden="true" />
     <span v-if="label" class="lbl">{{ on ? 'In Want to Read' : 'Want to Read' }}</span>
   </button>
 </template>
 
 <script setup lang="ts">
-import { BookmarkPlus, BookmarkCheck } from 'lucide-vue-next'
 import type { Book } from '~/data/books'
 
 // "Want to Read": a bookmark on the book, kept in this reader's browser.

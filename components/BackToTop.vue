@@ -8,7 +8,7 @@
         <circle class="track" cx="22" cy="22" :r="R" />
         <circle ref="fill" class="fill" cx="22" cy="22" :r="R" :stroke-dasharray="C" :stroke-dashoffset="C" />
       </svg>
-      <ArrowUp class="arrow" :size="18" :stroke-width="2.2" aria-hidden="true" />
+      <LucideArrowUp class="arrow" :size="18" :stroke-width="2.2" aria-hidden="true" />
     </UiButton>
   </Transition>
 </template>
@@ -16,7 +16,6 @@
 <script setup lang="ts">
 // A round back-to-top button with a ring that fills as the page is read. It shows once the hero is
 // passed, stacks 12px above the floating contact button, and steps aside while that one is open.
-import { ArrowUp } from 'lucide-vue-next'
 
 const R = 20
 const C = 2 * Math.PI * R

@@ -9,7 +9,7 @@ A personal portfolio website built with Nuxt 3, showcasing a full-stack develope
 **Tech Stack:**
 - **Framework:** Nuxt 3 (latest) with Vue 3 & TypeScript
 - **Styling:** Tailwind CSS v4 with custom animations & Tailwind Animate
-- **Icons:** Lucide Vue Next
+- **Icons:** Lucide (`@lucide/vue`), auto-imported as `<LucideArrowRight />` by `modules/lucide.ts`; GitHub/LinkedIn marks via `<BrandIcon>`
 - **Build Tool:** Vite (via Nuxt)
 - **Package Manager:** npm
 

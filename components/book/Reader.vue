@@ -4,9 +4,9 @@
     :style="{ '--warm': prefs.warmth / 100, '--dim': 1 - prefs.brightness / 100 }" @focusin="onFocusIn" @keydown.tab="trap">
     <header class="top">
       <div class="side">
-        <button type="button" class="ic" aria-label="Close book" title="Close (Esc)" @click="emit('close')"><X :size="20" aria-hidden="true" /></button>
+        <button type="button" class="ic" aria-label="Close book" title="Close (Esc)" @click="emit('close')"><LucideX :size="20" aria-hidden="true" /></button>
         <button v-if="ready" type="button" class="ic" :aria-expanded="sheet === 'panel'" aria-label="Contents and bookmarks"
-          title="Contents" @click.stop="togglePanel('contents')"><List :size="19" aria-hidden="true" /></button>
+          title="Contents" @click.stop="togglePanel('contents')"><LucideList :size="19" aria-hidden="true" /></button>
       </div>
       <div class="who">
         <h1>{{ book.title }}</h1>
@@ -14,14 +14,15 @@
       </div>
       <div class="side end">
         <a v-if="book.embed" class="ic" :href="book.embed" target="_blank" rel="noopener noreferrer" aria-label="Open in a new tab"
-          title="Open in a new tab"><ExternalLink :size="18" aria-hidden="true" /></a>
+          title="Open in a new tab"><LucideExternalLink :size="18" aria-hidden="true" /></a>
         <template v-else-if="ready">
           <button type="button" class="ic hide-xs" aria-label="Search in the book" title="Search (/)" @click.stop="togglePanel('search')">
-            <Search :size="18" aria-hidden="true" />
+            <LucideSearch :size="18" aria-hidden="true" />
           </button>
           <button type="button" class="ic" :aria-pressed="marked" :aria-label="marked ? `Remove bookmark on page ${page}` : `Bookmark page ${page}`"
             title="Bookmark (B)" @click.stop="toggleBookmark(book.slug, page)">
-            <component :is="marked ? BookmarkCheck : Bookmark" :size="18" aria-hidden="true" />
+            <LucideBookmarkCheck v-if="marked" :size="18" aria-hidden="true" />
+            <LucideBookmark v-else :size="18" aria-hidden="true" />
           </button>
           <button type="button" class="ic aa-btn" :aria-expanded="sheet === 'aa'" aria-label="Reading settings" title="Reading settings"
             @click.stop="sheet = sheet === 'aa' ? '' : 'aa'">Aa</button>
@@ -70,7 +71,6 @@
 </template>
 
 <script setup lang="ts">
-import { X, List, Search, Bookmark, BookmarkCheck, ExternalLink } from 'lucide-vue-next'
 import type { Book } from '~/data/books'
 import { nextZoom, type ReaderTheme } from '~/composables/useReading'
 

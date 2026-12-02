@@ -28,7 +28,7 @@
             <span class="t">Page {{ p }}<small v-if="snippets[p]">{{ snippets[p] }}</small></span>
           </button>
           <button type="button" class="x" :aria-label="`Remove bookmark on page ${p}`" @click="toggleBookmark(slug, p)">
-            <X :size="16" aria-hidden="true" />
+            <LucideX :size="16" aria-hidden="true" />
           </button>
         </li>
       </ul>
@@ -37,7 +37,7 @@
     <!-- Search: every match in the book, page by page. -->
     <div v-else id="pane-search" role="tabpanel" aria-labelledby="tab-search" class="pane">
       <div class="find">
-        <Search :size="16" aria-hidden="true" />
+        <LucideSearch :size="16" aria-hidden="true" />
         <input ref="field" v-model="q" type="search" placeholder="Find in this book" aria-label="Find in this book"
           autocomplete="off" @keydown.enter="run(true)">
       </div>
@@ -54,7 +54,6 @@
 </template>
 
 <script setup lang="ts">
-import { Search, X } from 'lucide-vue-next'
 import type { OutlineItem, SearchHit } from '~/composables/usePdf'
 
 // The reader's side panel: the book's contents, this reader's bookmarks, and search inside the book.

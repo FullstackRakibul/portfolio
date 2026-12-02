@@ -28,14 +28,14 @@
                   :href="`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(currentUrl)}`"
                   target="_blank" rel="noopener" aria-label="Share on X (Twitter), opens in a new tab" data-cursor-label="Open ↗"
                 >
-                  <Share :size="18" aria-hidden="true" />
+                  <LucideShare :size="18" aria-hidden="true" />
                 </UiButton>
                 <UiButton
                   variant="outline" size="icon-lg" shape="circle"
                   :href="`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(currentUrl)}`"
                   target="_blank" rel="noopener" aria-label="Share on LinkedIn, opens in a new tab" data-cursor-label="Open ↗"
                 >
-                  <Share :size="18" aria-hidden="true" />
+                  <LucideShare :size="18" aria-hidden="true" />
                 </UiButton>
               </div>
             </div>
@@ -76,7 +76,6 @@
 </template>
 
 <script setup lang="ts">
-import { Share } from 'lucide-vue-next'
 
 const route = useRoute()
 const slug = String(route.params.slug)

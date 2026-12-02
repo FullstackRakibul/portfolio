@@ -17,13 +17,12 @@
         <li v-for="tag in tags.slice(0, 3)" :key="tag">{{ tag }}</li>
         <li v-if="tags.length > 3">+{{ tags.length - 3 }} more</li>
       </ul>
-      <span class="more" aria-hidden="true">Read More <ArrowRight :size="16" /></span>
+      <span class="more" aria-hidden="true">Read More <LucideArrowRight :size="16" /></span>
     </div>
   </article>
 </template>
 
 <script setup lang="ts">
-import { ArrowRight } from 'lucide-vue-next'
 
 // A note from this site (data/blog-posts.json). The whole card opens the post.
 withDefaults(defineProps<{

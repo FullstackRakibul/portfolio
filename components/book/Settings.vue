@@ -22,29 +22,29 @@
     <p class="h" id="aa-mode">Reading</p>
     <div class="seg" role="radiogroup" aria-labelledby="aa-mode">
       <button type="button" role="radio" :aria-checked="prefs.mode === 'paged'" @click="setPrefs({ mode: 'paged' })">
-        <BookOpen :size="16" aria-hidden="true" /> Pages
+        <LucideBookOpen :size="16" aria-hidden="true" /> Pages
       </button>
       <button type="button" role="radio" :aria-checked="prefs.mode === 'scroll'" @click="setPrefs({ mode: 'scroll' })">
-        <ScrollText :size="16" aria-hidden="true" /> Scroll
+        <LucideScrollText :size="16" aria-hidden="true" /> Scroll
       </button>
     </div>
 
     <p class="h" id="aa-fit">Fit</p>
     <div class="seg" role="radiogroup" aria-labelledby="aa-fit">
       <button type="button" role="radio" :aria-checked="prefs.fit === 'page'" @click="setPrefs({ fit: 'page', zoom: 1 })">
-        <Maximize :size="16" aria-hidden="true" /> Whole page
+        <LucideMaximize :size="16" aria-hidden="true" /> Whole page
       </button>
       <button type="button" role="radio" :aria-checked="prefs.fit === 'width'" @click="setPrefs({ fit: 'width', zoom: 1 })">
-        <MoveHorizontal :size="16" aria-hidden="true" /> Width
+        <LucideMoveHorizontal :size="16" aria-hidden="true" /> Width
       </button>
     </div>
     <div class="row zoom">
       <button type="button" class="tile-btn" aria-label="Zoom out" :disabled="prefs.zoom <= ZOOM.min" @click="zoomBy(-1)">
-        <Minus :size="18" aria-hidden="true" />
+        <LucideMinus :size="18" aria-hidden="true" />
       </button>
       <span class="val zoom-val" aria-live="polite">{{ Math.round(prefs.zoom * 100) }}%</span>
       <button type="button" class="tile-btn" aria-label="Zoom in" :disabled="prefs.zoom >= ZOOM.max" @click="zoomBy(1)">
-        <Plus :size="18" aria-hidden="true" />
+        <LucidePlus :size="18" aria-hidden="true" />
       </button>
     </div>
 
@@ -52,10 +52,10 @@
       <p class="h" id="aa-layout">Layout</p>
       <div class="seg" role="radiogroup" aria-labelledby="aa-layout">
         <button type="button" role="radio" :aria-checked="prefs.spread === 'auto'" @click="setPrefs({ spread: 'auto' })">
-          <Columns2 :size="16" aria-hidden="true" /> Two pages
+          <LucideColumns2 :size="16" aria-hidden="true" /> Two pages
         </button>
         <button type="button" role="radio" :aria-checked="prefs.spread === 'single'" @click="setPrefs({ spread: 'single' })">
-          <FileText :size="16" aria-hidden="true" /> One page
+          <LucideFileText :size="16" aria-hidden="true" /> One page
         </button>
       </div>
     </template>
@@ -68,22 +68,21 @@
       <span>Break reminder<small>Every 20 minutes, rest your eyes</small></span><span class="track" aria-hidden="true" />
     </button>
     <button type="button" class="tile-btn wide" @click="emit('focus')">
-      <Focus :size="16" aria-hidden="true" /> Enter focus mode <kbd>F</kbd>
+      <LucideFocus :size="16" aria-hidden="true" /> Enter focus mode <kbd>F</kbd>
     </button>
 
     <div v-if="pdf" class="files">
       <a class="tile-btn" :href="pdf" target="_blank" rel="noopener" download>
-        <Download :size="16" aria-hidden="true" /> Download
+        <LucideDownload :size="16" aria-hidden="true" /> Download
       </a>
       <a class="tile-btn" :href="pdf" target="_blank" rel="noopener">
-        <ExternalLink :size="16" aria-hidden="true" /> New tab
+        <LucideExternalLink :size="16" aria-hidden="true" /> New tab
       </a>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { BookOpen, ScrollText, Maximize, MoveHorizontal, Minus, Plus, Columns2, FileText, Focus, Download, ExternalLink } from 'lucide-vue-next'
 import { ZOOM, nextZoom, type ReaderTheme } from '~/composables/useReading'
 
 // The reader's "Aa" sheet: page theme and eye comfort, how pages are laid out, focus aids, the file.

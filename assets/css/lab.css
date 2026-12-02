@@ -108,6 +108,47 @@
   --dur-press: 100ms;
   --dur-hover: 150ms;
   --dur-move: 520ms;
+
+}
+
+/* Certifications scanner (components/lab/Certifications.vue): the band takes the page's background,
+   dark cards on dark, light cards on white. The beam and sparks are drawn on canvas in matching
+   violets (utils/scanner/beam.ts, field.ts). */
+:root,
+[data-theme="dark"] {
+  --scanner-bg: var(--background);
+  --scanner-fg: #F4F4F6;
+  --scanner-fg-2: #C9CBD3;
+  --scanner-muted: #A4A8B6;
+  --scanner-line: rgb(255 255 255 / 0.1);
+  --scanner-tint: rgb(255 255 255 / 0.08);
+  --scanner-accent: #C4B5FD;
+  --scanner-ok: #A7F3D0;
+  --scanner-ascii: rgb(220 210 255 / 0.6);
+  --scanner-flash: 0 255 255;
+  --scanner-card-a: #17181F;
+  --scanner-card-b: #0D0E13;
+  --scanner-wash: 1;
+  --scanner-pill: rgb(0 0 0 / 0.22);
+  --scanner-shadow: 0 15px 40px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.06); /* taste-skill-ignore: cards float over the beam */
+}
+
+[data-theme="light"] {
+  --scanner-bg: #FFFFFF;
+  --scanner-fg: #09090B;
+  --scanner-fg-2: #3F3F46;
+  --scanner-muted: #52525B;
+  --scanner-line: rgb(0 0 0 / 0.1);
+  --scanner-tint: rgb(0 0 0 / 0.05);
+  --scanner-accent: #6D28D9; /* taste-skill-ignore: the brief's violet beam */
+  --scanner-ok: #047857;
+  --scanner-ascii: rgb(76 29 149 / 0.55);
+  --scanner-flash: 124 58 237;
+  --scanner-card-a: #FFFFFF;
+  --scanner-card-b: #F6F6F9;
+  --scanner-wash: 0.45;
+  --scanner-pill: rgb(255 255 255 / 0.7);
+  --scanner-shadow: 0 15px 40px rgb(24 24 27 / 0.1), 0 1px 2px rgb(24 24 27 / 0.06); /* taste-skill-ignore: cards float over the beam */
 }
 
 html {

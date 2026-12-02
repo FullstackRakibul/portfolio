@@ -36,7 +36,7 @@
           >
             <span class="r-title">{{ p.title }}<span v-if="p.url" class="sr-only"> (opens in a new tab)</span></span>
             <span class="r-desc">{{ p.description }}<template v-if="p.stack">, {{ p.stack.join(' / ') }}</template></span>
-            <span class="r-host lab-mono">{{ host(p.url) }}<ArrowUpRight v-if="p.url" :size="14" aria-hidden="true" /></span>
+            <span class="r-host lab-mono">{{ host(p.url) }}<LucideArrowUpRight v-if="p.url" :size="14" aria-hidden="true" /></span>
           </component>
         </li>
       </ul>
@@ -45,7 +45,6 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowUpRight } from 'lucide-vue-next'
 import { EARLIER_PROJECTS, PROJECTS, PROJECT_GROUPS } from '~/data/projects'
 
 const featured = PROJECTS.find(p => p.featured)

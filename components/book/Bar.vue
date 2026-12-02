@@ -13,7 +13,7 @@
       </label>
       <p class="time lab-num">
         <span :title="'Reading for ' + formatDuration(elapsed)">
-          <Clock3 :size="14" aria-hidden="true" /><span class="sr-only">Reading for </span>{{ clock }}
+          <LucideClock3 :size="14" aria-hidden="true" /><span class="sr-only">Reading for </span>{{ clock }}
         </span>
         <span>{{ leftLabel }}</span>
       </p>
@@ -22,7 +22,6 @@
 </template>
 
 <script setup lang="ts">
-import { Clock3 } from 'lucide-vue-next'
 import { formatDuration } from '~/composables/useSession'
 
 // The reader's foot: where you are, a slider to anywhere, a field to type a page, how long this sitting

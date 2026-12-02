@@ -22,7 +22,7 @@
       <p class="more" data-reveal>
         <UiButton variant="link" :href="MEDIUM_PROFILE" target="_blank" rel="noopener" data-cursor-label="Open ↗">
           Everything on Medium<span class="sr-only"> (opens in a new tab)</span>
-          <template #icon><ArrowUpRight aria-hidden="true" /></template>
+          <template #icon><LucideArrowUpRight aria-hidden="true" /></template>
         </UiButton>
       </p>
     </section>
@@ -32,7 +32,7 @@
       <div class="lab-head">
         <h2 id="site-h" data-reveal>On this site</h2>
         <div class="search" data-reveal>
-          <Search :size="18" aria-hidden="true" />
+          <LucideSearch :size="18" aria-hidden="true" />
           <label for="note-q" class="sr-only">Search articles</label>
           <input id="note-q" v-model="searchQuery" type="search" placeholder="Search articles..." autocomplete="off">
         </div>
@@ -79,7 +79,6 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowUpRight, Search } from 'lucide-vue-next'
 import { MEDIUM_PROFILE } from '~/data/writing'
 
 const searchQuery = ref('')

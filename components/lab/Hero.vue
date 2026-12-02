@@ -28,7 +28,7 @@
         <div class="actions" data-reveal>
           <UiButton v-magnetic="5" class="cta" size="lg" href="#contact" data-floating-contact-hide>
             Start a conversation
-            <template #icon><ArrowRight aria-hidden="true" /></template>
+            <template #icon><LucideArrowRight aria-hidden="true" /></template>
           </UiButton>
           <UiButton variant="ghost" size="lg" href="#projects" data-cursor-label="Let’s see">See the work</UiButton>
         </div>
@@ -42,7 +42,6 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowRight } from 'lucide-vue-next'
 import { createLabField } from '~/utils/labField'
 import HeroNameParticles from '../HeroNameParticles.vue'
 

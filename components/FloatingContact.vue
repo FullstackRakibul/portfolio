@@ -7,7 +7,7 @@
       >
         <ChatFlame />
         <span class="pill-t">{{ FLOATING_CONTACT.label }}</span>
-        <ChevronUp class="chev" :size="16" aria-hidden="true" />
+        <LucideChevronUp class="chev" :size="16" aria-hidden="true" />
       </UiButton>
 
       <Transition name="fc-panel">
@@ -19,7 +19,6 @@
 
 <script setup lang="ts">
 import type { ComponentPublicInstance } from 'vue'
-import { ChevronUp } from 'lucide-vue-next'
 import { FLOATING_CONTACT } from '~/data/contact'
 
 // "Ask Calcifer": opens the chat panel (components/chat/Panel.vue). The conversation survives closing.

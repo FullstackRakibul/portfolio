@@ -17,18 +17,17 @@
     <div class="links" data-reveal>
       <UiButton variant="outline" to="/onTheWayToBeCreative" data-cursor-label="View">
         See all writing
-        <template #icon><ArrowRight aria-hidden="true" /></template>
+        <template #icon><LucideArrowRight aria-hidden="true" /></template>
       </UiButton>
       <UiButton variant="link" :href="MEDIUM_PROFILE" target="_blank" rel="noopener" data-cursor-label="Open ↗">
         Everything on Medium<span class="sr-only"> (opens in a new tab)</span>
-        <template #icon><ArrowUpRight aria-hidden="true" /></template>
+        <template #icon><LucideArrowUpRight aria-hidden="true" /></template>
       </UiButton>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { ArrowRight, ArrowUpRight } from 'lucide-vue-next'
 import { MEDIUM_PROFILE } from '~/data/writing'
 
 // The latest three Medium posts; the writing page holds the rest and the notes kept on this site.

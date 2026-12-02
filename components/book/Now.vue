@@ -17,7 +17,7 @@
       <div class="acts">
         <UiButton size="lg" :to="to" data-cursor-label="Read">
           {{ started ? 'Continue' : 'Start reading' }}
-          <template #icon><ArrowRight aria-hidden="true" /></template>
+          <template #icon><LucideArrowRight aria-hidden="true" /></template>
         </UiButton>
         <BookWant :book="book" label class="want-lg" />
       </div>
@@ -26,7 +26,6 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowRight } from 'lucide-vue-next'
 import type { Book } from '~/data/books'
 
 // The first thing on the shelf, as in a book app's "Read Now": the book in hand, or one to begin with.

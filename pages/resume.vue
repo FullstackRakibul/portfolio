@@ -2,7 +2,7 @@
   <div class="resume">
     <LabPageHeader eyebrow="Résumé" :title="resumeData.name" :intro="resumeData.title">
       <UiButton class="no-print" :loading="isDownloading" @click="downloadPDF">
-        <template #leading><Download aria-hidden="true" /></template>
+        <template #leading><LucideDownload aria-hidden="true" /></template>
         Download PDF
       </UiButton>
     </LabPageHeader>
@@ -17,23 +17,23 @@
           >
           <ul class="contact">
             <li>
-              <Mail :size="16" aria-hidden="true" />
+              <LucideMail :size="16" aria-hidden="true" />
               <a :href="`mailto:${resumeData.email}`">{{ resumeData.email }}</a>
             </li>
             <li>
-              <Phone :size="16" aria-hidden="true" />
+              <LucidePhone :size="16" aria-hidden="true" />
               <a :href="`tel:${resumeData.phone.replace(/\s/g, '')}`">{{ resumeData.phone }}</a>
             </li>
             <li>
-              <MapPin :size="16" aria-hidden="true" />
+              <LucideMapPin :size="16" aria-hidden="true" />
               <span>{{ resumeData.location }}</span>
             </li>
             <li>
-              <Github :size="16" aria-hidden="true" />
+              <BrandIcon name="github" :size="16" aria-hidden="true" />
               <a :href="`https://github.com/${resumeData.github}`" target="_blank" rel="noopener" data-cursor-label="Open ↗">github.com/{{ resumeData.github }}</a>
             </li>
             <li>
-              <Linkedin :size="16" aria-hidden="true" />
+              <BrandIcon name="linkedin" :size="16" aria-hidden="true" />
               <a :href="`https://linkedin.com/in/${resumeData.linkedin}`" target="_blank" rel="noopener" data-cursor-label="Open ↗">linkedin.com/in/{{ resumeData.linkedin }}</a>
             </li>
           </ul>
@@ -107,7 +107,6 @@
 </template>
 
 <script setup>
-import { Download, Phone, Mail, Github, Linkedin, MapPin } from 'lucide-vue-next'
 
 const isDownloading = ref(false)
 

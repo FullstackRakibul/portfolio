@@ -19,7 +19,7 @@
         </Transition>
       </div>
       <button type="button" class="next" data-cursor-label="Next" @click="next">
-        <RotateCw :size="16" aria-hidden="true" />
+        <LucideRotateCw :size="16" aria-hidden="true" />
         <span>Another thought</span>
         <span class="lab-mono count" aria-hidden="true">{{ i + 1 }}/{{ QUOTES.length }}</span>
       </button>
@@ -28,7 +28,6 @@
 </template>
 
 <script setup lang="ts">
-import { RotateCw } from 'lucide-vue-next'
 import { QUOTES } from '~/data/portfolio'
 
 // One quote at a time; the visitor turns the page, nothing turns by itself.
