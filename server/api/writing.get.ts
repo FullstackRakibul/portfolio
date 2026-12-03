@@ -5,7 +5,7 @@ const text = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&
 
 /** First paragraph of the post, cut to about two lines at a word boundary. */
 const opening = (html: string) => {
-  const first = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m => text(m[1])).find(Boolean)
+  const first = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m => text(m[1] ?? '')).find(Boolean)
   if (!first) return undefined
   if (first.length <= 170) return first
   return first.slice(0, 170).replace(/\s+\S*$/, '') + '…'
@@ -20,9 +20,9 @@ export default defineCachedEventHandler(async (): Promise<{ source: 'live' | 'sa
   const saved = new Map(POSTS.map(p => [p.url, p]))
   try {
     const xml = await $fetch<string>(MEDIUM_FEED, { responseType: 'text', timeout: 8000, headers: { 'user-agent': 'rabbitic.com portfolio' } })
-    const live = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]): MediumPost | null => {
+    const live = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item = '']): MediumPost | null => {
       const get = (t: string) => clean(item.match(new RegExp(`<${t}>([\\s\\S]*?)</${t}>`))?.[1] ?? '')
-      const url = get('link').split('?')[0]
+      const url = get('link').split('?')[0] ?? ''
       const html = get('content:encoded')
       const date = new Date(get('pubDate'))
       if (!url.startsWith('https://medium.com/') || Number.isNaN(date.getTime())) return null

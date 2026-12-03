@@ -18,9 +18,13 @@ export const FILTERS: { id: Filter; label: string }[] = [
 ]
 
 const order = new Map(books.map((b, i) => [b.slug, i]))
-// Titles sort without their article; authors by surname ("Unknown" last).
-const titleKey = (b: Book) => b.title.replace(/^(the|a|an)\s+/i, '').toLowerCase()
-const authorKey = (b: Book) => (b.author === 'Unknown' ? '~' : (b.author.split(' ').pop() ?? '').toLowerCase())
+// Titles sort without their article; authors by surname ("Unknown" last). A book named in another script
+// sorts by its name in Latin letters, among the rest.
+const titleKey = (b: Book) => (b.latin?.title ?? b.title).replace(/^(the|a|an)\s+/i, '').toLowerCase()
+const authorKey = (b: Book) => {
+  const a = b.latin?.author ?? b.author
+  return a === 'Unknown' ? '~' : (a.split(' ').pop() ?? '').toLowerCase()
+}
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 export function useLibrary() {
@@ -59,7 +63,8 @@ export function useLibrary() {
 
   const matches = (b: Book, q: string) => {
     if (!q) return true
-    const hay = fold([b.title, b.author, ...categoryNames(b)].join(' '))
+    // Both scripts: "madhusudan" and "মধুসূদন" find the same books.
+    const hay = fold([b.title, b.author, b.latin?.title, b.latin?.author, ...categoryNames(b)].join(' '))
     return fold(q).split(/\s+/).every(w => hay.includes(w))
   }
   const passes = (b: Book, f: Filter) => f === 'all' || (f === 'progress' ? isStarted(b.slug) : f === 'finished' ? isDone(b.slug) : wants(b.slug))

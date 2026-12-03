@@ -5,6 +5,10 @@ export interface Progress { page: number; pages: number; at: number }
 export type ReaderTheme = 'original' | 'paper' | 'sepia' | 'night' | 'dim'
 export type ReaderMode = 'paged' | 'scroll'
 export type ReaderFit = 'page' | 'width'
+/** How a page turns in paged reading: a short slide, or a sheet of paper turning over the spine. */
+export type ReaderTurn = 'slide' | 'paper'
+/** The tabs of the reader's side panel. */
+export type PanelTab = 'pages' | 'contents' | 'bookmarks' | 'search'
 export interface ReaderPrefs {
   theme: ReaderTheme
   /** False until the reader picks a theme; until then the reader follows the system's light or dark. */
@@ -22,6 +26,13 @@ export interface ReaderPrefs {
   ruler: boolean
   /** The 20-20-20 break reminder. */
   breaks: boolean
+  turn: ReaderTurn
+  /** Focus mode also takes the whole screen (where the browser allows it). */
+  focusFull: boolean
+  /** Keeps the screen from sleeping while a book is open. */
+  awake: boolean
+  /** A soft paper sound on each turn. */
+  sound: boolean
 }
 /** Average seconds per page, per book. */
 interface Pace { sec: number; n: number }
@@ -42,7 +53,7 @@ export function nextZoom(z: number, d: 1 | -1) {
 }
 const DEFAULT_PREFS: ReaderPrefs = {
   theme: 'paper', themeChosen: false, mode: 'paged', fit: 'page', zoom: 1, spread: 'auto',
-  warmth: 0, brightness: 100, ruler: false, breaks: false,
+  warmth: 0, brightness: 100, ruler: false, breaks: false, turn: 'slide', focusFull: true, awake: false, sound: false,
 }
 
 function load<T>(key: string, fallback: T): T {

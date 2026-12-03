@@ -4,9 +4,9 @@
       decoding="async" referrerpolicy="no-referrer" @error="broken = true">
     <!-- No picture (or it failed): a cover set in type from the book itself. -->
     <span v-else class="drawn" :aria-label="alt ? `Cover of ${book.title}` : undefined" :role="alt ? 'img' : undefined">
-      <span class="d-title">{{ book.title }}</span>
+      <span class="d-title" :lang="langOf(book.title)">{{ book.title }}</span>
       <span class="d-foot">
-        <span class="d-author">{{ book.author }}</span>
+        <span class="d-author" :lang="langOf(book.author)">{{ book.author }}</span>
         <span v-if="book.year" class="d-year">{{ book.year }}</span>
       </span>
     </span>
@@ -15,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Book } from '~/data/books'
+import { langOf, type Book } from '~/data/books'
 
 // A book's cover as an object: 2:3, slightly rounded, with the fold of the spine on its left edge.
 // Its own picture if it has one; else page 1, once this reader has opened the book; else set in type.
@@ -24,8 +24,17 @@ const { urls } = useCovers()
 const broken = ref(false)
 const src = computed(() => props.book.cover ?? urls.value[props.book.slug])
 watch(src, () => { broken.value = false })
-// Long titles step down in size so every title fits the cover.
-const len = computed(() => { const n = props.book.title.length; return n <= 10 ? 's' : n <= 22 ? 'm' : 'l' })
+// Long titles step down in size so every title fits the cover; so does a title with one long word, which
+// cannot wrap (তিলোত্তমাসম্ভব). Counted in letters as seen (Bangla vowel signs and conjuncts join their
+// letter), and a Bangla letter counts for about one and a half Latin ones.
+const letters = (s: string) =>
+  (typeof Intl.Segmenter === 'function' ? [...new Intl.Segmenter().segment(s)].length : s.length) * (langOf(s) ? 1.6 : 1)
+const len = computed(() => {
+  const t = props.book.title
+  const n = letters(t)
+  const word = Math.max(...t.split(/\s+/).map(letters))
+  return word > 13 ? 'xl' : word > 11 ? 'l' : n <= 10 && word <= 8 ? 's' : n <= 22 ? 'm' : 'l'
+})
 </script>
 
 <style scoped>
@@ -72,6 +81,19 @@ img {
 
 [data-len="m"] .d-title { font-size: 12.5cqi; }
 [data-len="l"] .d-title { font-size: 10.5cqi; }
+[data-len="xl"] .d-title { font-size: 9cqi; }
+
+/* Bangla: set in Hind Siliguri (Charter has no Bangla), with room for vowel signs above and below. A word too
+   long for the cover may break between letters rather than run off it. */
+.d-title:lang(bn) {
+  font-family: 'Hind Siliguri', var(--font-text);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  hyphens: none;
+}
+.d-author:lang(bn) { font-family: 'Hind Siliguri', var(--font-text); line-height: 1.4; }
 
 .d-foot {
   display: flex;

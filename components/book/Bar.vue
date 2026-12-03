@@ -6,7 +6,7 @@
     <div class="where">
       <label class="goto lab-num">
         <span>{{ spread ? 'Pages' : 'Page' }}</span>
-        <input type="number" inputmode="numeric" min="1" :max="total" :value="page" aria-label="Go to page"
+        <input ref="field" type="number" inputmode="numeric" min="1" :max="total" :value="page" aria-label="Go to page"
           @change="go" @keydown.enter="go">
         <span v-if="spread">–{{ last }}</span>
         <span>of {{ total.toLocaleString('en') }}</span>
@@ -44,6 +44,11 @@ const leftLabel = computed(() => {
   if (props.secondsLeft === null) return `${left.toLocaleString('en')} ${left === 1 ? 'page' : 'pages'} left`
   return `About ${formatDuration(props.secondsLeft)} left in the book`
 })
+
+const field = ref<HTMLInputElement | null>(null)
+/** G in the reader: the page field, its number selected so typing replaces it. */
+function focusField() { field.value?.focus(); field.value?.select() }
+defineExpose({ focusField })
 
 function go(e: Event) {
   const el = e.target as HTMLInputElement

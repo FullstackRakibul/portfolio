@@ -18,6 +18,8 @@ const KEYS = [
   { keys: ['↑', '↓'], does: 'Scroll, or move the reading ruler' },
   { keys: ['Home', 'End'], does: 'First or last page' },
   { keys: ['F'], does: 'Focus mode' },
+  { keys: ['Shift', 'F'], does: 'Full screen' },
+  { keys: ['G'], does: 'Go to a page' },
   { keys: ['T'], does: 'Next page theme' },
   { keys: ['/'], does: 'Search in the book' },
   { keys: ['B'], does: 'Bookmark this page' },

@@ -17,6 +17,8 @@ const props = defineProps<{
   active: boolean
   /** Words to mark on the page (the search in the contents panel). */
   query?: string
+  /** A scanned page: no words to lay over it. */
+  textless?: boolean
 }>()
 const emit = defineEmits<{ drawn: [n: number] }>()
 
@@ -31,7 +33,7 @@ async function draw() {
   const key = `${props.n}:${Math.round(props.width)}:${Math.round(props.height)}`
   if (key === wanted) return
   wanted = key
-  const size = await props.pdf.render(c, props.n, props.width, text.value, props.height)
+  const size = await props.pdf.render(c, props.n, props.width, props.textless ? null : text.value, props.height)
   if (!size || key !== wanted) return
   // Scrolled away while drawing: let the pixels go at once.
   if (!props.active) { props.pdf.release(c); text.value?.replaceChildren(); wanted = ''; return }
@@ -65,7 +67,23 @@ function mark() {
   marked[0]?.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior })
 }
 
-watch(() => [props.active, props.width, props.height, props.n], () => {
+/* A new size (zoom, pinch, a resized window): the old picture is stretched to it at once, and drawn sharp
+   again once the size settles, so a zoom costs one redraw rather than one per step. */
+let settle = 0
+function resize() {
+  const c = canvas.value
+  if (c?.width) {
+    const a = c.width / c.height
+    const w = Math.min(props.width, props.height * a)
+    c.style.width = `${Math.round(w)}px`
+    c.style.height = `${Math.round(w / a)}px`
+  }
+  clearTimeout(settle)
+  settle = window.setTimeout(draw, 160)
+}
+
+watch([() => props.width, () => props.height], () => { if (props.active) (drawn.value ? resize() : draw()) })
+watch(() => [props.active, props.n], () => {
   if (props.active) draw()
   else if (canvas.value && drawn.value) {
     props.pdf.release(canvas.value)
@@ -76,7 +94,7 @@ watch(() => [props.active, props.width, props.height, props.n], () => {
 })
 watch(() => props.query, mark)
 onMounted(draw)
-onBeforeUnmount(() => { if (canvas.value) props.pdf.release(canvas.value) })
+onBeforeUnmount(() => { clearTimeout(settle); if (canvas.value) props.pdf.release(canvas.value) })
 </script>
 
 <style scoped>

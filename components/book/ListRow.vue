@@ -2,8 +2,8 @@
   <li class="lr" :data-book="book.slug">
     <NuxtLink :to="to" class="cv" tabindex="-1" aria-hidden="true"><BookCover :book="book" :alt="false" /></NuxtLink>
     <div class="main">
-      <p class="t"><NuxtLink :to="to" class="open">{{ book.title }}</NuxtLink></p>
-      <p class="a">{{ book.author }}<template v-if="book.year"> · {{ book.year }}</template><template v-if="book.pagesHint"> · {{ book.pagesHint.toLocaleString('en') }} pages</template></p>
+      <p class="t"><NuxtLink :to="to" class="open" :lang="langOf(book.title)">{{ book.title }}</NuxtLink><span v-if="book.latin" class="l">{{ book.latin.title }}</span></p>
+      <p class="a"><span :lang="langOf(book.author)">{{ book.author }}</span><template v-if="book.year"> · {{ book.year }}</template><template v-if="book.pagesHint"> · {{ book.pagesHint.toLocaleString('en') }} pages</template></p>
       <ul class="lab-tags cats" aria-label="Categories">
         <li v-for="c in categoryNames(book)" :key="c">{{ c }}</li>
       </ul>
@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { categoryNames, type Book } from '~/data/books'
+import { categoryNames, langOf, type Book } from '~/data/books'
 
 // A book in list view: cover, title, author, categories, progress, Want to Read and a Read button.
 const props = defineProps<{ book: Book }>()
@@ -56,6 +56,8 @@ const progressLabel = computed(() => (done.value ? 'Finished' : f.value > 0 ? `$
 .open:focus-visible { outline: none; }
 .lr:has(.open:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: var(--radius); }
 .a { margin-top: 2px; font-size: 14px; color: var(--muted-foreground); }
+.l { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--muted-foreground); }
+.t :lang(bn) { line-height: 1.5; }
 .cats { margin-top: 8px; }
 
 .prog { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted-foreground); }

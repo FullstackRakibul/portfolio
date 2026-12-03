@@ -7,8 +7,9 @@
     </NuxtLink>
     <div class="meta">
       <div class="words">
-        <p class="t">{{ book.title }}</p>
-        <p class="a">{{ book.author }}</p>
+        <p class="t" :lang="langOf(book.title)">{{ book.title }}</p>
+        <p class="a" :lang="langOf(book.author)">{{ book.author }}</p>
+        <p v-if="book.latin" class="l">{{ book.latin.title }}</p>
       </div>
       <BookWant :book="book" />
     </div>
@@ -21,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Book } from '~/data/books'
+import { langOf, type Book } from '~/data/books'
 
 // One book on the shelf: its cover (the link into the reader), title and author, a Want to Read
 // bookmark, and how far this reader has got.
@@ -77,6 +78,8 @@ const verb = computed(() => (done.value ? 'Read again' : f.value > 0 ? 'Continue
 }
 
 .a { margin-top: 2px; font-size: 14px; color: var(--muted-foreground); }
+.l { margin-top: 1px; font-size: 13px; color: var(--muted-foreground); }
+.t:lang(bn) { line-height: 1.5; }
 .meta :deep(.want) { margin: -6px -8px 0 0; }
 
 .state {

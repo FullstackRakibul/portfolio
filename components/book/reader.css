@@ -88,6 +88,10 @@
   --r-select: rgb(0 90 255 / 0.25);
   --r-shade: rgb(28 28 30 / 0.84);
 }
+/* Scans: page pictures, often on yellowed paper, go muddy when simply inverted. On the dark themes they are
+   made grey first and their ink lifted, so the letters stay crisp and the ground even. */
+.reader[data-scan][data-r="dim"] { --r-filter: grayscale(1) contrast(1.35) invert(0.83) contrast(0.86); }
+.reader[data-scan][data-r="night"] { --r-filter: grayscale(1) contrast(1.4) brightness(1.05) invert(0.92); }
 @keyframes r-in { from { opacity: 0; transform: translateY(12px); } }
 
 /* The area pages may use, measured by the reader (the screen less the bars' room). */
@@ -125,6 +129,8 @@
   text-overflow: ellipsis;
 }
 .who p { margin: 0; font-size: 13px; color: var(--r-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Bangla script sits taller than Latin: a little more line height keeps its vowel signs clear. */
+.who :lang(bn) { line-height: 1.5; }
 .ic {
   display: grid;
   place-items: center;
@@ -156,6 +162,22 @@
 .bottom { bottom: 0; }
 /* The bars keep the page's ground behind them, so scrolled text never runs under their words. */
 .top, .bottom { background: color-mix(in srgb, var(--r-ground) 94%, transparent); }
+
+/* Reading with the bars away: how far through the book, 2px along the foot. Gone again when they return. */
+.hair {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 4;
+  height: 2px;
+  background: var(--r-control);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+.hair span { display: block; height: 100%; background: var(--r-muted); transform-origin: left; transition: transform 220ms var(--ease-out); }
+.reader.bare .hair, .reader.focus .hair { opacity: 1; }
+/* In focus mode and full screen, a resting pointer hides with the bars. */
+.reader.still, .reader.still :deep(*) { cursor: none; }
 
 /* Eye comfort. Warmth multiplies an amber light over everything; brightness lays black over it. */
 .comfort { position: absolute; inset: 0; z-index: 3; pointer-events: none; transition: opacity 200ms ease; }
@@ -243,5 +265,6 @@
   .reader, .toast { animation: none; }
   .top, .bottom, .exit-focus { transition: opacity 120ms ease; }
   .reader.bare .top, .reader.bare .bottom { transform: none; }
+  .hair span { transition: none; }
   .spin { animation-duration: 2s; }
 }

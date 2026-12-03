@@ -54,6 +54,7 @@ async function rangeTransport(m: PdfJs, url: string, onBytes: (n: number) => voi
 const sameOrigin = (src: string) => new URL(src, location.href).origin === location.origin
 
 export function usePdf() {
+  const base = useRuntimeConfig().app.baseURL
   const doc = shallowRef<PDFDocumentProxy | null>(null)
   const pages = ref(0)
   /** Width ÷ height of the first page; every page is laid out with it until drawn. */
@@ -78,7 +79,8 @@ export function usePdf() {
     fetched.value = 0
     try {
       const m = mod = await pdfjs()
-      const opts = { disableAutoFetch: true, disableStream: false, rangeChunkSize: CHUNK }
+      // wasmUrl: the JBIG2 and JPEG 2000 decoders most scanned books need (served by nuxt.config's publicAssets).
+      const opts = { disableAutoFetch: true, disableStream: false, rangeChunkSize: CHUNK, wasmUrl: `${base}pdfjs/wasm/` }
       const range = sameOrigin(src) ? null : await rangeTransport(m, src, n => (fetched.value += n))
       ranged.value = !!range
       loadingTask = m.getDocument(range ? { ...opts, range } : { ...opts, url: src })

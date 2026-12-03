@@ -44,6 +44,13 @@ export interface Book {
   tint: string
   /** Shown first on the shelf when nobody has started a book yet. */
   featured?: boolean
+  /** The title and author in Latin letters, for a book named in another script: shown as a second line, and
+   *  used by library search and sorting. */
+  latin?: { title: string; author: string }
+  /** The PDF is pictures of pages with no text in them: nothing to select or search. */
+  scan?: boolean
+  /** Where the scan came from, credited in the reader's settings ("Scan: BDeBooks.com, 1957 edition"). */
+  source?: { name: string; url: string; edition?: string }
 }
 
 export const categories: Category[] = [
@@ -51,10 +58,11 @@ export const categories: Category[] = [
   { id: 'philosophy', name: 'Philosophy & mind', description: 'How to think, argue and live, from Schopenhauer to Gibran.' },
   { id: 'strategy', name: 'Strategy & power', description: 'On winning: war, statecraft and the argument at the table.' },
   { id: 'poetry', name: 'Poetry', description: 'Verse to read slowly, and aloud.' },
-  { id: 'drama', name: 'Drama', description: 'Plays for the page: jealousy, and a comedy of manners.' },
+  { id: 'drama', name: 'Drama', description: 'Plays for the page, from Othello to the Bangla farces of the 1860s.' },
   { id: 'gothic', name: 'Gothic & strange', description: 'Plagues, doubles, a raven, and a man who wakes as an insect.' },
   { id: 'classics', name: 'Classic novels', description: 'The long novels everyone means to read.' },
   { id: 'esoteric', name: 'Esoteric', description: 'Old books of hidden arts.' },
+  { id: 'bangla', name: 'Bangla classics', description: 'Nineteenth-century plays, farces and verse by Michael Madhusudan Dutt and Dinabandhu Mitra.' },
 ]
 
 /** Cover colours: deep enough for light lettering, none of them loud. */
@@ -85,6 +93,15 @@ export function fromUrl(url: string, overrides: Overrides): Book {
 
 const HOST = 'https://api.hameemgroup.com:9012/Resources/Pdfs/'
 const ADDED = '2026-11-05'
+
+/** Bangla books: their files keep the names they were uploaded with, so title, author and slug are set here
+ *  (slugify() makes nothing of Bangla script). */
+const MADHUSUDAN = { author: 'মাইকেল মধুসূদন দত্ত', latin: 'Michael Madhusudan Dutt' }
+const BDEBOOKS = 'https://bdebooks.com'
+function bangla(file: string, o: Omit<Overrides, 'latin' | 'language'> & { slug: string; title: string; author: string; latin: [string, string] }): Book {
+  const { latin, ...rest } = o
+  return fromUrl(HOST + encodeURIComponent(file), { ...rest, latin: { title: latin[0], author: latin[1] }, language: 'Bangla', scan: true, addedAt: '2026-12-03' })
+}
 
 export const books: Book[] = [
   fromUrl(`${HOST}War_and_Peace-Leo_Tolstoy.pdf`, { categories: ['russian', 'classics'], year: 1869, language: 'Russian', pagesHint: 1736, addedAt: ADDED, description: 'Five families, Napoleon’s march on Moscow and the long peace after it: Tolstoy’s novel of history and of private lives.' }),
@@ -124,7 +141,16 @@ export const books: Book[] = [
     cover: 'https://i0.wp.com/www.mindfulmuslimreader.com/wp-content/uploads/2022/10/mockingbird-e1666245397419.webp?w=800&ssl=1',
     tint: '#3d4a2c',
   },
+  bangla('Biye Pagla Buro by Dinabandhu Mitra.pdf', { slug: 'biye-pagla-buro', title: 'বিয়ে পাগলা বুড়ো', author: 'দীনবন্ধু মিত্র', latin: ['Biye Pagla Buro', 'Dinabandhu Mitra'], categories: ['bangla', 'drama'], year: 1866, pagesHint: 74, description: 'A farce: an old widower is desperate to marry again, and the village boys stage a wedding to make a fool of him.' }),
+  bangla('শর্ম্মিষ্ঠা নাটক (১৯৫৭) - মাইকেল মধুসূদন দত্ত (BDeBooks.com).pdf', { slug: 'sharmishtha', title: 'শর্মিষ্ঠা', author: MADHUSUDAN.author, latin: ['Sharmishtha', MADHUSUDAN.latin], categories: ['bangla', 'drama'], year: 1859, pagesHint: 95, source: { name: 'BDeBooks.com', url: BDEBOOKS, edition: '1957 edition' }, description: 'Madhusudan’s first Bangla play, from the Mahabharata: King Yayati, Queen Devayani, and Sharmishtha, the princess made to serve her.' }),
+  bangla('Tilottamasambhav By Michael Madhusudan Dutt.pdf', { slug: 'tilottama-sambhab-kabya', title: 'তিলোত্তমাসম্ভব কাব্য', author: MADHUSUDAN.author, latin: ['Tilottama Sambhab Kabya', MADHUSUDAN.latin], categories: ['bangla', 'poetry'], year: 1860, pagesHint: 19, source: { name: 'banglainternet.com', url: 'https://www.banglainternet.com' }, description: 'The first long poem in Bangla blank verse: the gods make Tilottama, so beautiful that the demon brothers Sunda and Upasunda destroy each other over her.' }),
+  bangla('Buro Shaliker Ghare Ro PDF Book By Michael Madhusudan Dutta.pdf', { slug: 'buro-shaliker-ghare-ro', title: 'বুড়ো শালিকের ঘাড়ে রোঁ', author: MADHUSUDAN.author, latin: ['Buro Shaliker Ghare Ro', MADHUSUDAN.latin], categories: ['bangla', 'drama'], year: 1860, pagesHint: 14, description: 'A farce about an old landlord who plays the pious man while chasing a tenant’s wife, until the village catches him out.' }),
+  bangla('Ekei ki Bole Sovvota PDF book By Michael Madhusudan Dutta.pdf', { slug: 'ekei-ki-bole-sabhyata', title: 'একেই কি বলে সভ্যতা?', author: MADHUSUDAN.author, latin: ['Ekei Ki Bole Sabhyata?', MADHUSUDAN.latin], categories: ['bangla', 'drama'], year: 1860, pagesHint: 16, description: 'A farce on Calcutta’s anglicised young men: Nabakumar and his friends drink and talk reform at their “society”, then stumble home.' }),
+  bangla('কৃষ্ণকুমারী নাটক (১৯৪৫) - মাইকেল মধুসূদন দত্ত (BDeBooks.com).pdf', { slug: 'krishnakumari', title: 'কৃষ্ণকুমারী', author: MADHUSUDAN.author, latin: ['Krishnakumari', MADHUSUDAN.latin], categories: ['bangla', 'drama'], year: 1861, pagesHint: 111, source: { name: 'BDeBooks.com', url: BDEBOOKS, edition: '1945 edition' }, description: 'The first Bangla tragedy: two Rajput kings demand the hand of Princess Krishnakumari of Udaipur, and her father can refuse neither.' }),
 ]
+
+/** `bn` when a piece of text is in Bangla script, for its element's `lang` (fonts, line breaking, screen readers). */
+export const langOf = (s: string) => (/[ঀ-৿]/.test(s) ? 'bn' : undefined)
 
 export const findBook = (slug: string) => books.find(b => b.slug === slug)
 export const findCategory = (id: string) => categories.find(c => c.id === id)

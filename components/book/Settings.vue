@@ -48,6 +48,14 @@
       </button>
     </div>
 
+    <template v-if="prefs.mode === 'paged'">
+      <p class="h" id="aa-turn">Page turn</p>
+      <div class="seg" role="radiogroup" aria-labelledby="aa-turn">
+        <button type="button" role="radio" :aria-checked="prefs.turn === 'slide'" @click="setPrefs({ turn: 'slide' })">Slide</button>
+        <button type="button" role="radio" :aria-checked="prefs.turn === 'paper'" @click="setPrefs({ turn: 'paper' })">Paper</button>
+      </div>
+    </template>
+
     <template v-if="canSpread && prefs.mode === 'paged'">
       <p class="h" id="aa-layout">Layout</p>
       <div class="seg" role="radiogroup" aria-labelledby="aa-layout">
@@ -67,26 +75,47 @@
     <button type="button" class="switch" role="switch" :aria-checked="prefs.breaks" @click="setPrefs({ breaks: !prefs.breaks })">
       <span>Break reminder<small>Every 20 minutes, rest your eyes</small></span><span class="track" aria-hidden="true" />
     </button>
+    <button v-if="canFull" type="button" class="switch" role="switch" :aria-checked="prefs.focusFull" @click="setPrefs({ focusFull: !prefs.focusFull })">
+      <span>Focus mode fills the screen<small>Hides the browser too, until you leave focus</small></span><span class="track" aria-hidden="true" />
+    </button>
     <button type="button" class="tile-btn wide" @click="emit('focus')">
       <LucideFocus :size="16" aria-hidden="true" /> Enter focus mode <kbd>F</kbd>
     </button>
 
-    <div v-if="pdf" class="files">
-      <a class="tile-btn" :href="pdf" target="_blank" rel="noopener" download>
-        <LucideDownload :size="16" aria-hidden="true" /> Download
-      </a>
-      <a class="tile-btn" :href="pdf" target="_blank" rel="noopener">
-        <LucideExternalLink :size="16" aria-hidden="true" /> New tab
-      </a>
+    <p class="h">While reading</p>
+    <button v-if="canWake" type="button" class="switch" role="switch" :aria-checked="prefs.awake" @click="setPrefs({ awake: !prefs.awake })">
+      <span>Keep the screen on while reading<small>Uses a little more battery</small></span><span class="track" aria-hidden="true" />
+    </button>
+    <button v-if="prefs.mode === 'paged'" type="button" class="switch" role="switch" :aria-checked="prefs.sound" @click="setPrefs({ sound: !prefs.sound })">
+      <span>Page-turn sound<small>A soft rustle as each page turns</small></span><span class="track" aria-hidden="true" />
+    </button>
+
+    <div v-if="book.pdf" class="end">
+      <p v-if="book.source" class="credit">
+        Scan: <a :href="book.source.url" target="_blank" rel="noopener noreferrer">{{ book.source.name }}</a><template v-if="book.source.edition">, {{ book.source.edition }}</template>
+      </p>
+      <div class="files">
+        <a class="tile-btn" :href="book.pdf" target="_blank" rel="noopener" download>
+          <LucideDownload :size="16" aria-hidden="true" /> Download PDF
+        </a>
+        <a class="tile-btn" :href="book.pdf" target="_blank" rel="noopener">
+          <LucideExternalLink :size="16" aria-hidden="true" /> New tab
+        </a>
+      </div>
+      <a class="report" :href="report">Page missing or blurry? Tell me</a>
+      <p class="kept">Your place and bookmarks are saved in this browser.</p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import type { Book } from '~/data/books'
+import { CONTACT } from '~/data/portfolio'
 import { ZOOM, nextZoom, type ReaderTheme } from '~/composables/useReading'
 
-// The reader's "Aa" sheet: page theme and eye comfort, how pages are laid out, focus aids, the file.
-defineProps<{ canSpread: boolean; pdf?: string }>()
+// The reader's "Aa" sheet: page theme and eye comfort, how pages are laid out and turn, focus aids, the
+// screen and sound, and at the end the file itself: where the scan came from, a download, a way to report a bad page.
+const props = defineProps<{ canSpread: boolean; book: Book; page: number; canFull: boolean; canWake: boolean }>()
 const emit = defineEmits<{ focus: [] }>()
 const { prefs, theme, setPrefs } = useReading()
 
@@ -97,6 +126,7 @@ const THEMES: { id: ReaderTheme; label: string }[] = [
   { id: 'dim', label: 'Dim' },
   { id: 'night', label: 'Night' },
 ]
+const report = computed(() => `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Bookshelf: ${props.book.title}, page ${props.page}`)}`)
 const num = (e: Event) => Number((e.target as HTMLInputElement).value)
 function zoomBy(d: 1 | -1) {
   const next = nextZoom(prefs.value.zoom, d)
@@ -142,5 +172,10 @@ function zoomBy(d: 1 | -1) {
 .zoom-val { min-width: 64px; text-align: center; font-size: 14px; }
 .wide { width: 100%; margin-top: 8px; }
 kbd { margin-left: auto; padding: 1px 6px; border-radius: 5px; background: var(--r-control); font: 500 12px var(--font-text); color: var(--r-muted); }
-.files { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+.end { margin-top: 22px; }
+.files { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.credit { margin: 0 0 10px; font-size: 13px; color: var(--r-muted); }
+.credit a, .report { color: var(--r-ink); text-decoration: underline; text-underline-offset: 3px; }
+.report { display: inline-block; margin-top: 14px; font-size: 14px; }
+.kept { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--r-muted); }
 </style>

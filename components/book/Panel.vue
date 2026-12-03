@@ -1,14 +1,19 @@
 <template>
-  <div class="sheet panel" role="dialog" aria-label="Contents, bookmarks and search" @click.stop>
+  <div class="sheet panel" role="dialog" aria-label="Pages, contents, bookmarks and search" @click.stop>
     <div class="seg tabs" role="tablist" aria-label="Panel">
       <button v-for="t in TABS" :id="`tab-${t.id}`" :key="t.id" type="button" role="tab" :aria-selected="tab === t.id"
         :aria-controls="`pane-${t.id}`" @click="tab = t.id">{{ t.label }}</button>
     </div>
 
+    <!-- Pages: every page, small. -->
+    <div v-if="tab === 'pages'" id="pane-pages" role="tabpanel" aria-labelledby="tab-pages" class="pane">
+      <BookThumbs :thumbs="thumbs" :total="total" :shown="shown" :marks="marks" :aspect="pdf.aspect.value" @go="emit('go', $event)" />
+    </div>
+
     <!-- Contents: the PDF's own table of contents. -->
-    <div v-if="tab === 'contents'" id="pane-contents" role="tabpanel" aria-labelledby="tab-contents" class="pane">
+    <div v-else-if="tab === 'contents'" id="pane-contents" role="tabpanel" aria-labelledby="tab-contents" class="pane">
       <p v-if="toc === null" class="note">Reading the contents…</p>
-      <p v-else-if="!toc.length" class="note">This book has no table of contents. Use search or the page slider to find your way.</p>
+      <p v-else-if="!toc.length" class="note">This book has no table of contents. Use Pages or the page slider to find your way.</p>
       <ol v-else class="list">
         <li v-for="(item, i) in toc" :key="i">
           <button type="button" class="item" :class="{ here: i === here }" :style="{ paddingLeft: `${12 + item.depth * 16}px` }"
@@ -34,8 +39,10 @@
       </ul>
     </div>
 
-    <!-- Search: every match in the book, page by page. -->
+    <!-- Search: every match in the book, page by page. A scan has no words to search. -->
     <div v-else id="pane-search" role="tabpanel" aria-labelledby="tab-search" class="pane">
+      <p v-if="scan" class="note">This book is a scanned copy, so its words can’t be searched. Use Pages or the page slider to find your place.</p>
+      <template v-else>
       <div class="find">
         <LucideSearch :size="16" aria-hidden="true" />
         <input ref="field" v-model="q" type="search" placeholder="Find in this book" aria-label="Find in this book"
@@ -49,36 +56,49 @@
           </button>
         </li>
       </ol>
+      </template>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { OutlineItem, SearchHit } from '~/composables/usePdf'
+import type { PanelTab } from '~/composables/useReading'
 
-// The reader's side panel: the book's contents, this reader's bookmarks, and search inside the book.
-const props = defineProps<{ pdf: ReturnType<typeof usePdf>; slug: string; page: number }>()
+// The reader's side panel: every page, the book's contents, this reader's bookmarks, and search inside the book.
+const props = defineProps<{
+  pdf: ReturnType<typeof usePdf>
+  thumbs: ReturnType<typeof useThumbs>
+  slug: string
+  page: number
+  /** The pages on screen (two in a spread). */
+  shown: number[]
+  /** The PDF's own contents, null while still being read. */
+  toc: OutlineItem[] | null
+  /** The book is pictures of pages: nothing to search. */
+  scan: boolean
+}>()
 const emit = defineEmits<{ go: [page: number] }>()
-const tab = defineModel<'contents' | 'bookmarks' | 'search'>('tab', { required: true })
+const tab = defineModel<PanelTab>('tab', { required: true })
 /** The search, shown marked on the page. */
 const highlight = defineModel<string>('highlight', { default: '' })
 const { marksOf, toggleBookmark } = useReading()
 
-const TABS = [{ id: 'contents', label: 'Contents' }, { id: 'bookmarks', label: 'Bookmarks' }, { id: 'search', label: 'Search' }] as const
+const TABS = [{ id: 'pages', label: 'Pages' }, { id: 'contents', label: 'Contents' }, { id: 'bookmarks', label: 'Bookmarks' }, { id: 'search', label: 'Search' }] as const
 
 /* Contents, and the entry the reader is in. */
-const toc = ref<OutlineItem[] | null>(null)
 const here = computed(() => {
-  if (!toc.value) return -1
+  if (!props.toc) return -1
   let at = -1
-  toc.value.forEach((it, i) => { if (it.page <= props.page) at = i })
+  props.toc.forEach((it, i) => { if (it.page <= props.page) at = i })
   return at
 })
 
-/* Bookmarks, each with the opening words of its page. */
+/* Bookmarks, each with the opening words of its page (a scan has none). */
 const marks = computed(() => marksOf(props.slug))
 const snippets = reactive<Record<number, string>>({})
 watch(marks, (list) => {
+  if (props.scan) return
   for (const p of list) if (!snippets[p]) props.pdf.textOf(p).then(s => (snippets[p] = s.trim().slice(0, 72))).catch(() => {})
 }, { immediate: true })
 
@@ -123,7 +143,6 @@ function open(page: number) {
 watch(tab, async (t) => {
   if (t === 'search') { await nextTick(); field.value?.focus() }
 }, { immediate: true })
-onMounted(async () => { toc.value = await props.pdf.outline().catch(() => []) })
 onBeforeUnmount(() => { ctl?.abort(); clearTimeout(timer) })
 </script>
 
@@ -141,7 +160,7 @@ onBeforeUnmount(() => { ctl?.abort(); clearTimeout(timer) })
   overflow: hidden;
 }
 
-.tabs button { min-height: 40px; padding: 0 8px; font-size: 13px; }
+.tabs button { min-height: 40px; padding: 0 6px; font-size: 13px; }
 .pane { flex: 1; min-height: 0; overflow: auto; margin: 12px -4px 0; padding: 0 4px; overscroll-behavior: contain; }
 .note { margin: 12px 8px; font-size: 14px; line-height: 1.5; color: var(--r-muted); }
 .list { margin: 0; padding: 0; list-style: none; }

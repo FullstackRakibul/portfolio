@@ -41,9 +41,12 @@ function close() {
 // A book that isn't on the shelf is a real 404, not an empty page with a 200.
 if (!book.value) throw createError({ statusCode: 404, statusMessage: 'Book not found' })
 const b = book.value
-const read = `Read ${b.title} by ${b.author}${b.year ? ` (${b.year})` : ''} free in your browser on Rakibul H. Rabbi’s bookshelf`
+// A book named in Bangla is found by both names: "একেই কি বলে সভ্যতা? (Ekei Ki Bole Sabhyata?) by Michael Madhusudan Dutt".
+const named = b.latin ? `${b.title} (${b.latin.title})` : b.title
+const by = b.latin?.author ?? b.author
+const read = `Read ${named} by ${by}${b.year ? ` (${b.year})` : ''} free in your browser on Rakibul H. Rabbi’s bookshelf`
 usePageSeo({
-  title: fitTitle(`${b.title} by ${b.author}`, b.title),
+  title: fitTitle(`${named} by ${by}`, named, b.title),
   description: fitDescription(
     `${read}, with a reader that remembers your page, keeps your bookmarks and goes easy on your eyes.`,
     `${read}, with a reader that remembers your page and goes easy on your eyes.`,
@@ -52,7 +55,7 @@ usePageSeo({
     `${read}.`,
   ),
   path: `/bookshelf/${b.slug}`,
-  ogLabel: `${b.title}, ${b.author}`,
+  ogLabel: `${b.latin?.title ?? b.title}, ${by}`, // the share image is drawn with Latin fonts only
   crumbs: [{ name: 'Bookshelf', path: '/bookshelf' }, { name: b.title, path: `/bookshelf/${b.slug}` }],
 })
 </script>

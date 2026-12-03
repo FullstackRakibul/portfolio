@@ -2,7 +2,7 @@
   <div ref="stage" class="scroller" tabindex="-1" @scroll.passive="onScroll" @click="onTap">
     <div ref="col" class="col" :style="{ gap: `${gap}px` }">
       <BookPage v-for="n in total" :key="n" :pdf="pdf" :n="n" :width="box.w" :height="box.h" :active="n >= range[0] && n <= range[1]"
-        :query="n >= range[0] && n <= range[1] ? query : ''" />
+        :textless="scan" :query="n >= range[0] && n <= range[1] ? query : ''" />
     </div>
   </div>
 </template>
@@ -17,6 +17,8 @@ const props = defineProps<{
   box: { w: number; h: number }
   gap: number
   query?: string
+  /** A scanned book: no words on its pages. */
+  scan?: boolean
 }>()
 const emit = defineEmits<{ 'update:page': [n: number]; middle: [] }>()
 

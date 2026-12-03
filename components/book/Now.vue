@@ -5,8 +5,9 @@
     </NuxtLink>
     <div class="body">
       <h2 id="now-h">{{ started ? 'Continue reading' : 'Start with this one' }}</h2>
-      <p class="title">{{ book.title }}</p>
-      <p class="by">{{ book.author }}<template v-if="book.year"> · {{ book.year }}</template><template v-if="book.pagesHint"> · {{ book.pagesHint.toLocaleString('en') }} pages</template></p>
+      <p class="title" :lang="langOf(book.title)">{{ book.title }}</p>
+      <p v-if="book.latin" class="latin">{{ book.latin.title }} · {{ book.latin.author }}</p>
+      <p class="by"><span :lang="langOf(book.author)">{{ book.author }}</span><template v-if="book.year"> · {{ book.year }}</template><template v-if="book.pagesHint"> · {{ book.pagesHint.toLocaleString('en') }} pages</template></p>
       <p v-if="book.description" class="blurb">{{ book.description }}</p>
 
       <div v-if="started" class="prog">
@@ -26,7 +27,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Book } from '~/data/books'
+import { langOf, type Book } from '~/data/books'
 
 // The first thing on the shelf, as in a book app's "Read Now": the book in hand, or one to begin with.
 const props = defineProps<{ book: Book }>()
@@ -80,6 +81,9 @@ h2 {
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
+
+.title:lang(bn) { font-family: 'Hind Siliguri', var(--font-text); font-weight: 600; line-height: 1.3; letter-spacing: 0; }
+.latin { margin-top: var(--s-2); font-size: 15px; color: var(--muted-foreground); }
 
 .by {
   margin-top: var(--s-3);

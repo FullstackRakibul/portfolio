@@ -155,6 +155,20 @@ fromUrl(`${HOST}Title_Words-Author_Name.pdf`, { categories: ['classics'], year: 
 The file name gives title, author (after the last `-`), slug and cover colour; override any of them in the
 second argument. Categories are ids from the `categories` list; a book can be on several shelves.
 
+**Bangla scans** use the `bangla(file, {...})` helper: give the host's exact file name (it is URL-encoded for
+you), a manual `slug`, the Bangla `title`/`author`, and `latin: { title, author }`. Latin names drive sort,
+search, SEO and the share image (its fonts are Latin only). `scan: true` turns off the text layer and search,
+opens the panel on Pages, and switches Dim/Night to a filter that suits photographed paper. `source` credits
+the scan in the Aa sheet.
+
+**Reader modules:** `useTurn` (slide/paper/fade page turns, Web Animations, touch drag), `useThumbs` (Pages
+tab, LRU of 60), `useReaderChrome` (3 s auto-hide, fullscreen), `useReaderKeys`, `useWakeLock`,
+`usePageSound`. `modules/pdfjs-wasm.ts` serves pdf.js's wasm decoders at `/pdfjs/wasm/`; without them JBIG2
+and JPX scans render blank.
+
+**Dev server:** run `npx nuxi dev --port 3000`. `npm run dev -- --port 3000` becomes `nuxi dev --host --port 3000`,
+which treats `3000` as the root directory and serves a "Welcome to Nuxt" page.
+
 **Hosting requirements for PDFs on another origin** (currently `https://api.hameemgroup.com:9012/Resources/Pdfs/`):
 - `Access-Control-Allow-Origin` for the site (and the dev origin), `Access-Control-Allow-Headers: Range`, and
   206 answers to `Range` requests. Without these the reader falls back to the browser's own viewer
