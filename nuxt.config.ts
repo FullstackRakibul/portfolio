@@ -30,7 +30,7 @@ const SEARCH_BOTS = ["Googlebot", "Bingbot", "Applebot", "OAI-SearchBot", "ChatG
 const TRAINING_BOTS = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot"];
 
 export default defineNuxtConfig({
-  compatibilityDate: '2025-05-15',
+  compatibilityDate: '2026-12-01',
   devtools: { enabled: false },
   modules: ["@nuxtjs/robots", "@nuxtjs/sitemap", "nuxt-schema-org", "nuxt-og-image"],
 

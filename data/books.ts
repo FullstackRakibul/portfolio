@@ -54,7 +54,7 @@ export interface Book {
 }
 
 export const categories: Category[] = [
-  { id: 'russian', name: 'Russian literature', description: 'Tolstoy, Dostoevsky and Turgenev: the long Russian nineteenth century.' },
+  { id: 'russian', name: 'Russian literature', description: 'Gogol, Tolstoy, Dostoevsky and Turgenev: the long Russian nineteenth century.' },
   { id: 'philosophy', name: 'Philosophy & mind', description: 'How to think, argue and live, from Schopenhauer to Gibran.' },
   { id: 'strategy', name: 'Strategy & power', description: 'On winning: war, statecraft and the argument at the table.' },
   { id: 'poetry', name: 'Poetry', description: 'Verse to read slowly, and aloud.' },
@@ -115,6 +115,7 @@ export const books: Book[] = [
   fromUrl(`${HOST}White_Nights-Fyodor_Dostoevsky.pdf`, { categories: ['russian'], year: 1848, language: 'Russian', pagesHint: 66, featured: true, addedAt: ADDED, description: 'Four nights in a Petersburg summer: a lonely dreamer meets a young woman waiting for someone else.' }),
   fromUrl(`${HOST}The_Dream_of_a_Ridiculous_Man-Fyodor_Dostoevsky.pdf`, { categories: ['russian'], year: 1877, language: 'Russian', pagesHint: 25, addedAt: ADDED, description: 'A man resolved to die falls asleep and dreams of an innocent world, and of how he ruined it.' }),
   fromUrl(`${HOST}First_Love-Ivan_Turgenev.pdf`, { categories: ['russian'], year: 1860, language: 'Russian', pagesHint: 78, addedAt: ADDED, description: 'One summer at a dacha, a sixteen-year-old falls for the princess next door, and learns who else loves her.' }),
+  fromUrl(`${HOST}gogolovercoat.pdf`, { title: 'The Overcoat', author: 'Nikolai Gogol', slug: 'the-overcoat', categories: ['russian'], year: 1842, language: 'Russian', pagesHint: 18, addedAt: '2026-12-20', description: 'Akakiy Akakievitch, a poor copying clerk in Petersburg, saves for a new overcoat, and loses it on the first night he wears it.' }),
   fromUrl(`${HOST}As_a_Man_Thinketh-James_Allen.pdf`, { categories: ['philosophy'], year: 1903, language: 'English', pagesHint: 29, addedAt: ADDED, description: 'A short essay on how the way we think shapes our character, our health and our circumstances.' }),
   fromUrl(`${HOST}The_Art_of_Being_Right-Arthur_Schopenhauer.pdf`, { categories: ['philosophy', 'strategy'], year: 1831, language: 'German', pagesHint: 46, addedAt: ADDED, description: 'Thirty-eight tricks for winning an argument whether you are right or not, set out with a straight face.' }),
   fromUrl(`${HOST}The_Prophet-Khalil_Gibran.pdf`, { categories: ['philosophy', 'poetry'], year: 1923, language: 'English', pagesHint: 49, author: 'Khalil Gibran', addedAt: ADDED, description: 'Before he sails home, the prophet Almustafa speaks to the people of Orphalese on love, work, children and death.' }),
